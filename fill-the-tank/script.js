@@ -606,7 +606,7 @@
         ? `Tank full — you’ve reached your goal, with ${fmtMoney(total - goal)} to spare!`
         : 'Tank full — you’ve reached your goal!';
     } else {
-      tankMessageEl.textContent = `${fmtPercent(pct)} full — ${fmtMoney(remaining)} still to go.`;
+      tankMessageEl.textContent = `${fmtPercent(pct)} full, ${fmtMoney(remaining)} still to go.`;
     }
 
     document.title = state.name.trim() ? `${state.name.trim()} – Fill the Tank` : 'Fill the Tank';
