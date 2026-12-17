@@ -6,7 +6,9 @@ on:
     # every table need 126 credits, which the script's credit-aware pacer
     # spreads over ~2 minutes to stay under the 55-credit/minute plan limit,
     # so no staggering across separate runs is needed.
-    - cron: '0 * * * *'
+    # Off-peak minute: GitHub throttles/drops scheduled runs at the top of the
+    # hour, which had stretched an hourly schedule to a ~8h median gap.
+    - cron: '23 * * * *'
   workflow_dispatch: {}
 
 # Shares a concurrency group with refresh-fundamentals.yml since both write
