@@ -442,7 +442,7 @@
   function step(dt) {
     sim.t += dt;
 
-    const k = 1 - Math.exp(-dt * 3.4);
+    const k = 1 - Math.exp(-dt * 2.2);
     sim.level += (sim.target - sim.level) * k;
     if (Math.abs(sim.target - sim.level) < 0.0004) sim.level = sim.target;
     sim.shown += (sim.shownTarget - sim.shown) * k;
@@ -543,7 +543,7 @@
       drawHero();
       draw();
     } else if (pourAmount > 0) {
-      sim.pourTimer = 1.0 + Math.min(0.9, (pourAmount / Math.max(state.goal, 1)) * 3);
+      sim.pourTimer = 1.5 + Math.min(1.3, (pourAmount / Math.max(state.goal, 1)) * 3);
       sim.tiltV += (Math.random() < 0.5 ? -1 : 1) * 0.4;
       sim.boost = 1;
     }
