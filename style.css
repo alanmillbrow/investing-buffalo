@@ -3120,3 +3120,287 @@ main > .newsletter-signup:last-child { margin-bottom: 0; }
     break-inside: avoid;
   }
 }
+
+/* ------------------------------------------------------------------
+   Fill the Tank — a goal tracker drawn as a glass tank that fills with
+   red liquid. Everything is scoped to .page-fill-the-tank.
+   ------------------------------------------------------------------ */
+.page-fill-the-tank [hidden] { display: none !important; }
+.page-fill-the-tank .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.page-fill-the-tank .label-optional {
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-tertiary);
+}
+
+/* Native date picker, dressed like the other .input-prefix fields. The
+   browser's own calendar icon follows the theme via color-scheme. */
+.page-fill-the-tank .input-date input[type="date"] {
+  color-scheme: light;
+  cursor: pointer;
+  min-width: 0;
+}
+[data-theme="dark"] .page-fill-the-tank .input-date input[type="date"] { color-scheme: dark; }
+
+/* The tank card: glass on the left, readout on the right */
+.page-fill-the-tank .tank-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin-bottom: 22px;
+}
+.page-fill-the-tank .tank-head h2 { margin: 0; }
+.page-fill-the-tank .tank-head-date {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+.page-fill-the-tank .tank-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+
+/* Two stacked SVGs share one box: the live layer (liquid, stream,
+   bubbles, level tag) underneath and the static inked outline on top. */
+.page-fill-the-tank .tank-stage {
+  position: relative;
+  width: 100%;
+  max-width: 370px;
+  margin: 0 auto;
+  aspect-ratio: 340 / 480;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.page-fill-the-tank .tank-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.page-fill-the-tank .tank-layer-ink { pointer-events: none; }
+
+.page-fill-the-tank .ink-line {
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.page-fill-the-tank .ink-thin { stroke-width: 1.4; opacity: 0.55; }
+.page-fill-the-tank .ink-funnel { fill: var(--card-bg-solid); }
+.page-fill-the-tank .ink-fill { fill: var(--text-primary); }
+.page-fill-the-tank .tank-ground circle { fill: var(--text-primary); opacity: 0.5; }
+.page-fill-the-tank .tank-glass { fill: var(--accent-soft); }
+.page-fill-the-tank .tank-shine {
+  fill: none;
+  stroke: var(--badge-free-text);
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 0.28;
+}
+.page-fill-the-tank .tank-shine-short { stroke-width: 3; opacity: 0.2; }
+
+/* The red used for badges and warnings elsewhere on the site */
+.page-fill-the-tank .wave-back { fill: var(--badge-free-bg); opacity: 0.45; }
+.page-fill-the-tank .wave-front { fill: var(--badge-free-bg); }
+.page-fill-the-tank .dot-pat { fill: var(--badge-free-text); opacity: 0.3; }
+.page-fill-the-tank .wave-edge {
+  fill: none;
+  stroke: var(--text-primary);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  opacity: 0.8;
+}
+.page-fill-the-tank .bubble {
+  fill: none;
+  stroke: var(--badge-free-text);
+  stroke-width: 1;
+}
+.page-fill-the-tank .stream-shape { fill: var(--badge-free-bg); }
+.page-fill-the-tank .stream-flow {
+  stroke: var(--badge-free-text);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 3 11;
+  animation: tank-stream-flow 0.45s linear infinite;
+}
+@keyframes tank-stream-flow { to { stroke-dashoffset: -14; } }
+
+.page-fill-the-tank .tick { stroke: var(--text-primary); stroke-width: 2; stroke-linecap: round; }
+.page-fill-the-tank .tick-minor { stroke-width: 1.3; opacity: 0.55; }
+.page-fill-the-tank .tick-label,
+.page-fill-the-tank .tag-text,
+.page-fill-the-tank .tank-stamp text {
+  font-family: 'shackleton', Georgia, serif;
+}
+.page-fill-the-tank .tick-label { fill: var(--text-secondary); font-size: 12px; }
+.page-fill-the-tank .tag-shape {
+  fill: var(--badge-free-bg);
+  stroke: var(--text-primary);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.page-fill-the-tank .tag-text { fill: var(--badge-free-text); font-size: 14px; }
+
+.page-fill-the-tank .tank-stamp { opacity: 0; transition: opacity 0.6s ease; }
+.page-fill-the-tank .tank-stamp rect {
+  fill: var(--card-bg-solid);
+  fill-opacity: 0.88;
+  stroke: var(--badge-free-bg);
+  stroke-width: 3;
+}
+.page-fill-the-tank .tank-stamp text {
+  fill: var(--badge-free-bg);
+  font-size: 22px;
+  letter-spacing: 0.05em;
+}
+.page-fill-the-tank .tank-stage.is-full .tank-stamp { opacity: 1; }
+
+/* Readout */
+.page-fill-the-tank .tank-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 18px;
+}
+.page-fill-the-tank .tank-hero-number {
+  font-family: 'shackleton', Georgia, serif;
+  font-size: clamp(2.2rem, 5vw, 3rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--badge-free-bg);
+}
+.page-fill-the-tank .tank-hero-caption {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+.page-fill-the-tank .tank-countdown {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  text-align: center;
+  border: 2px solid var(--card-border);
+}
+.page-fill-the-tank .countdown-number {
+  font-family: 'shackleton', Georgia, serif;
+  font-size: 2.4rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.page-fill-the-tank .countdown-label {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+.page-fill-the-tank .countdown-date {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--text-tertiary);
+}
+.page-fill-the-tank .tank-countdown.is-overdue .countdown-number { color: var(--badge-free-bg); }
+.page-fill-the-tank .tank-ledger {
+  margin-top: 18px;
+  border: 2px solid var(--card-border);
+}
+.page-fill-the-tank .tank-ledger .ledger-row {
+  padding: 11px 16px;
+  font-size: 0.92rem;
+  gap: 10px;
+}
+/* The amount never wraps or gets squeezed; a long label wraps instead. */
+.page-fill-the-tank .tank-ledger .ledger-row span:first-child { flex: 1 1 auto; min-width: 0; }
+.page-fill-the-tank .tank-ledger .ledger-row span:last-child { flex: 0 0 auto; white-space: nowrap; }
+.page-fill-the-tank .tank-message {
+  margin: 22px 0 0;
+  text-align: center;
+  font-family: var(--body-font);
+  font-weight: 600;
+  font-size: var(--body-font-size);
+  color: var(--text-secondary);
+}
+
+/* Pouring */
+.page-fill-the-tank .pour-area {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 2px solid var(--card-border);
+}
+.page-fill-the-tank .pour-area h2 { margin-bottom: 16px; }
+.page-fill-the-tank .pour-row {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+.page-fill-the-tank .pour-row .input-prefix { flex: 1 1 auto; min-width: 0; }
+.page-fill-the-tank .pour-btn {
+  flex: 0 0 auto;
+  padding: 0 26px;
+  font-size: 1rem;
+}
+.page-fill-the-tank .pour-status {
+  margin: 12px 0 0;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+.page-fill-the-tank .pour-status:empty { margin: 0; }
+.page-fill-the-tank .pour-status.is-error {
+  font-style: normal;
+  color: var(--badge-free-bg);
+}
+
+/* Pours history */
+.page-fill-the-tank .pours-table { min-width: 360px; }
+.page-fill-the-tank .pours-table tbody td { white-space: nowrap; }
+.page-fill-the-tank .pours-table th:last-child,
+.page-fill-the-tank .pours-table td:last-child {
+  width: 52px;
+  padding-left: 6px;
+  padding-right: 12px;
+  text-align: center;
+}
+.page-fill-the-tank .pour-remove {
+  padding: 1px 8px 3px;
+  border: 2px solid transparent;
+  background: none;
+  color: var(--text-tertiary);
+  font-family: inherit;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.page-fill-the-tank .pour-remove:hover,
+.page-fill-the-tank .pour-remove:focus-visible {
+  color: var(--badge-free-bg);
+  border-color: currentColor;
+}
+
+@media (max-width: 700px) {
+  .page-fill-the-tank .tank-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .page-fill-the-tank .tank-stage { max-width: 300px; }
+  .page-fill-the-tank .pour-row { flex-direction: column; }
+  .page-fill-the-tank .pour-btn { padding: 14px 26px; }
+}

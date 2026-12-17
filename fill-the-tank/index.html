@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fill the Tank</title>
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://use.typekit.net">
+<!-- Shackleton (Adobe Fonts / Typekit) -->
+<link rel="stylesheet" href="https://use.typekit.net/zkf6zbb.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="page-fill-the-tank">
+
+<div class="bg-decoration"></div>
+
+<div class="app">
+  <header class="app-header">
+    <div class="brand">
+      <a class="brand-mark" href="/" aria-label="Investing Buffalo home">
+        <span class="brand-mark-icon" role="img" aria-label="Investing Buffalo"></span>
+      </a>
+      <div class="header-text">
+        <h1>Fill the Tank</h1>
+        <p>Set a goal, pour in your savings and watch the tank fill</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a class="home-toggle" href="/" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      </a>
+      <button id="themeToggle" class="theme-toggle" title="Toggle theme" aria-label="Toggle light/dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="card newsletter-signup">
+    <h2>Get the free UK Investing Starter Sheet</h2>
+    <p class="section-note">Get my simple guide on how to get started investing in the UK. Plus my monthly newsletter. Unsubscribe anytime.</p>
+    <script async data-uid="bedaa9c4ab" src="https://investing-buffalo.kit.com/bedaa9c4ab/index.js"></script>
+  </section>
+
+  <section class="card formula-card formula-summary">
+    <h2>Fill the Tank</h2>
+    <div class="formula">
+      <div class="formula-term">
+        <span class="formula-abbr">TV</span>
+        <span class="formula-word">Target Value</span>
+      </div>
+      <div class="formula-term">
+        <span class="formula-abbr">TD</span>
+        <span class="formula-word">Target Date</span>
+      </div>
+      <div class="formula-term">
+        <span class="formula-abbr">P</span>
+        <span class="formula-word">Pours</span>
+      </div>
+    </div>
+    <p class="formula-rule">Your tank is full when your <strong>Pours</strong> add up to your <strong>Target Value</strong>, ideally before your <strong>Target Date</strong>. Save the link, then come back and pour in more to watch it build over time.</p>
+  </section>
+
+  <main class="layout">
+    <!-- Goal setup -->
+    <section class="card inputs-card">
+      <h2>Your goal</h2>
+
+      <div class="field">
+        <label for="goalName">Goal name <span class="label-optional">(optional)</span></label>
+        <div class="input-prefix">
+          <input type="text" id="goalName" maxlength="40" placeholder="e.g. House deposit" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="goalValue">Target value</label>
+        <div class="input-prefix">
+          <span class="cur-symbol">£</span>
+          <input type="text" inputmode="decimal" id="goalValue" value="10,000" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="goalDate">Target date</label>
+        <div class="input-prefix input-date">
+          <input type="date" id="goalDate">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Show the countdown in</label>
+        <div class="segmented unit-segmented">
+          <button type="button" class="seg-btn active" data-unit="months">Months</button>
+          <button type="button" class="seg-btn" data-unit="weeks">Weeks</button>
+          <button type="button" class="seg-btn" data-unit="days">Days</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Currency</label>
+        <div class="segmented currency-segmented">
+          <button type="button" class="seg-btn active" data-currency="GBP">£</button>
+          <button type="button" class="seg-btn" data-currency="USD">$</button>
+          <button type="button" class="seg-btn" data-currency="EUR">&euro;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section class="results-col">
+      <div class="card share-card">
+        <h2>Save your tank</h2>
+        <p class="section-note">Your tank lives in this page&rsquo;s link. Save or bookmark it, then come back to that link to pour in more.</p>
+        <div class="share-actions">
+          <button id="copyLinkBtn" class="link-btn">Copy link</button>
+          <button id="shareLinkBtn" class="link-btn">Share</button>
+          <button id="bookmarkBtn" class="link-btn">Bookmark</button>
+        </div>
+        <p class="share-status" id="shareStatus" role="status"></p>
+      </div>
+
+      <div class="card tank-card">
+        <div class="tank-head">
+          <h2 id="tankGoalTitle">My goal</h2>
+          <span class="tank-head-date" id="tankHeadDate"></span>
+        </div>
+
+        <div class="tank-body">
+          <div class="tank-stage" id="tankStage">
+            <!-- Back layer: everything that moves (liquid, stream, bubbles, level tag).
+                 The inked outline sits in its own static layer on top, so the
+                 hand-drawn wobble filter isn't re-run on every animation frame. -->
+            <svg id="tankSvg" class="tank-layer tank-layer-live" viewBox="0 0 340 480" aria-hidden="true" focusable="false">
+              <defs>
+                <clipPath id="tankClip">
+                  <path d="M76 84 H196 V414 Q196 424 186 424 H86 Q76 424 76 414 Z"/>
+                </clipPath>
+                <linearGradient id="liquidShade" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#1c120a" stop-opacity="0"/>
+                  <stop offset="1" stop-color="#1c120a" stop-opacity="0.13"/>
+                </linearGradient>
+                <pattern id="liquidDots" width="9" height="9" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1" class="dot-pat"/>
+                  <circle cx="6.5" cy="6.5" r="0.9" class="dot-pat"/>
+                </pattern>
+              </defs>
+
+              <g id="groundDots" class="tank-ground"></g>
+
+              <path class="tank-glass" d="M70 78 V414 Q70 430 86 430 H186 Q202 430 202 414 V78 Z"/>
+
+              <g clip-path="url(#tankClip)">
+                <g id="liquidGroup">
+                  <path id="waveBack" class="wave-back"/>
+                  <path id="waveFront" class="wave-front"/>
+                  <path id="waveShade" fill="url(#liquidShade)"/>
+                  <path id="waveDots" fill="url(#liquidDots)"/>
+                  <path id="waveEdge" class="wave-edge"/>
+                  <g id="bubbleGroup"></g>
+                </g>
+              </g>
+
+              <path class="tank-shine" d="M85 98 V398"/>
+              <path class="tank-shine tank-shine-short" d="M93 110 V190"/>
+
+              <g id="streamGroup" class="tank-stream">
+                <path id="streamShape" class="stream-shape"/>
+                <line id="streamFlow" class="stream-flow"/>
+              </g>
+
+              <g id="levelTag" class="level-tag">
+                <path class="tag-shape" d="M6 -12 H52 L64 0 L52 12 H6 Z"/>
+                <text id="levelTagText" class="tag-text" x="29" y="4.5" text-anchor="middle">0%</text>
+              </g>
+
+              <g id="tankStamp" class="tank-stamp" transform="rotate(-9 136 252)">
+                <rect x="60" y="228" width="152" height="48" rx="2"/>
+                <text x="136" y="259" text-anchor="middle">TANK FULL</text>
+              </g>
+            </svg>
+
+            <!-- Front layer: static inked outline, funnel, base and scale -->
+            <svg class="tank-layer tank-layer-ink" viewBox="0 0 340 480" aria-hidden="true" focusable="false">
+              <defs>
+                <filter id="inkWobble" x="-5%" y="-5%" width="110%" height="110%">
+                  <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>
+                  <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+                </filter>
+              </defs>
+
+              <g filter="url(#inkWobble)">
+                <!-- glass walls: bold outer line plus a fainter inner one -->
+                <path class="ink-line" d="M70 78 V414 Q70 430 86 430 H186 Q202 430 202 414 V78"/>
+                <path class="ink-line ink-thin" d="M76 84 V413 Q76 424 86 424 H186 Q196 424 196 413 V84"/>
+
+                <!-- rim and base -->
+                <rect class="ink-fill" x="60" y="68" width="152" height="11" rx="3"/>
+                <rect class="ink-fill" x="52" y="432" width="168" height="14" rx="3"/>
+                <rect class="ink-fill" x="64" y="446" width="16" height="9" rx="2"/>
+                <rect class="ink-fill" x="192" y="446" width="16" height="9" rx="2"/>
+
+                <!-- funnel -->
+                <path class="ink-line ink-funnel" d="M94 8 H178 L147 42 V58 H125 V42 Z"/>
+                <path class="ink-line ink-thin" d="M104 14 L128 40 M114 14 L131 33"/>
+                <path class="ink-line" d="M121 50 H151"/>
+
+                <!-- hatching on the base, like the drawings elsewhere on the site -->
+                <path class="ink-line ink-thin" d="M92 450 l6 -4 M106 450 l6 -4 M120 450 l6 -4 M134 450 l6 -4 M148 450 l6 -4 M162 450 l6 -4 M176 450 l6 -4"/>
+              </g>
+
+              <g id="tickGroup"></g>
+            </svg>
+          </div>
+
+          <div class="tank-readout">
+            <div class="tank-hero">
+              <span class="tank-hero-number" id="heroPoured">£0</span>
+              <span class="tank-hero-caption" id="heroCaption">poured of £10,000</span>
+            </div>
+
+            <div class="tank-countdown" id="tankCountdown">
+              <span class="countdown-number" id="countdownNumber">0</span>
+              <span class="countdown-label" id="countdownLabel">months to go</span>
+              <span class="countdown-date" id="countdownDate"></span>
+            </div>
+
+            <div class="tank-ledger">
+              <div class="ledger-row"><span>Poured so far</span><span id="rowPoured">£0</span></div>
+              <div class="ledger-row"><span>Target</span><span id="rowTarget">£0</span></div>
+              <div class="ledger-row"><span id="rowRemainingLabel">Still to go</span><span id="rowRemaining">£0</span></div>
+              <div class="ledger-row"><span id="rowPerLabel">Needed each month</span><span id="rowPer">&mdash;</span></div>
+              <div class="ledger-row"><span>Tank level</span><span id="rowPercent">0%</span></div>
+            </div>
+          </div>
+        </div>
+
+        <p class="tank-message" id="tankMessage" role="status"></p>
+
+        <div class="pour-area">
+          <h2>Pour into the tank</h2>
+          <div class="pour-row">
+            <div class="input-prefix">
+              <span class="cur-symbol">£</span>
+              <input type="text" inputmode="decimal" id="pourAmount" placeholder="Amount" aria-label="Amount to pour into the tank" autocomplete="off">
+            </div>
+            <button type="button" id="pourBtn" class="link-btn link-btn-accent pour-btn">Pour into tank</button>
+          </div>
+          <p class="pour-status" id="pourStatus" role="status"></p>
+        </div>
+      </div>
+
+      <div class="card pours-card">
+        <h2>Your pours</h2>
+        <p class="section-note" id="poursEmpty">Nothing poured yet &mdash; the tank starts empty. Your pours will be listed here.</p>
+        <div class="table-wrap" id="poursWrap" hidden>
+          <table class="pours-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Poured</th>
+                <th>Tank total</th>
+                <th><span class="sr-only">Remove</span></th>
+              </tr>
+            </thead>
+            <tbody id="poursBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Fill the Tank is a simple goal tracker. It isn&rsquo;t connected to your bank or any investment account &mdash; the amounts are whatever you enter, and your tank is saved only in the link you keep.</p>
+    <p>All information is provided for educational purposes only. I am not a financial adviser and this is not financial advice.<br>Investments can fall as well as rise, and you may get back less than you invest.</p>
+  </footer>
+</div>
+
+<script src="/theme.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
