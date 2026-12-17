@@ -319,7 +319,7 @@
     // Dense, and heaviest right under the tank: half the stones are spread
     // evenly, half cluster towards the middle, so the ground thins out
     // naturally towards the edges instead of ending in a hard line.
-    for (let i = 0; i < 200; i++) {
+    for (let i = 0; i < 130; i++) {
       const c = document.createElementNS(SVG_NS, 'circle');
       const spread = i % 2 ? rnd() : (rnd() + rnd()) / 2;
       c.setAttribute('cx', (-14 + spread * 300).toFixed(1));
