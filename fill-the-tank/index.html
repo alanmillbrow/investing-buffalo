@@ -129,7 +129,7 @@
             <!-- Back layer: everything that moves (liquid, stream, bubbles, level tag).
                  The inked outline sits in its own static layer on top, so the
                  hand-drawn wobble filter isn't re-run on every animation frame. -->
-            <svg id="tankSvg" class="tank-layer tank-layer-live" viewBox="0 0 340 480" aria-hidden="true" focusable="false">
+            <svg id="tankSvg" class="tank-layer tank-layer-live" viewBox="-30 0 340 480" aria-hidden="true" focusable="false">
               <defs>
                 <clipPath id="tankClip">
                   <path d="M76 84 H196 V414 Q196 424 186 424 H86 Q76 424 76 414 Z"/>
@@ -179,7 +179,7 @@
             </svg>
 
             <!-- Front layer: static inked outline, funnel, base and scale -->
-            <svg class="tank-layer tank-layer-ink" viewBox="0 0 340 480" aria-hidden="true" focusable="false">
+            <svg class="tank-layer tank-layer-ink" viewBox="-30 0 340 480" aria-hidden="true" focusable="false">
               <defs>
                 <filter id="inkWobble" x="-5%" y="-5%" width="110%" height="110%">
                   <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="n"/>

@@ -124,11 +124,27 @@
   }
 
   // Short labels for the tank's scale — they have to fit beside the glass.
-  function fmtTick(n) {
-    if (n >= 1e6) return sym() + stripZeros((n / 1e6).toFixed(2)) + 'm';
-    if (n >= 1e5) return sym() + stripZeros((n / 1e3).toFixed(1)) + 'k';
-    if (n >= 1000) return sym() + new Intl.NumberFormat('en-GB').format(Math.round(n));
-    return sym() + stripZeros(n.toFixed(2));
+  // Every label copies the format of the top one (the target): same unit
+  // and the same number of decimals, so the scale reads as one set, e.g.
+  // £12.5m, £9.4m, £6.3m, £3.1m rather than £12.5m, £9.38m, £6.25m, £3.13m.
+  function tickFormatter(goal) {
+    const unit = goal >= 1e6 ? { div: 1e6, suffix: 'm', maxDec: 2 }
+      : goal >= 1e5 ? { div: 1e3, suffix: 'k', maxDec: 1 }
+        : null;
+    if (unit) {
+      const top = stripZeros((goal / unit.div).toFixed(unit.maxDec));
+      let dec = top.includes('.') ? top.split('.')[1].length : 0;
+      // Start from the top label's decimals, but add more if rounding would
+      // misstate a quartile by over 0.5% of the goal (e.g. £1m's £0.75m).
+      const quarters = [0.25, 0.5, 0.75].map((f) => (goal * f) / unit.div);
+      const tol = (goal / unit.div) * 0.005;
+      while (dec < 3 && quarters.some((q) => Math.abs(Number(q.toFixed(dec)) - q) > tol)) dec++;
+      return (n) => (n === 0 ? sym() + '0' : sym() + (n / unit.div).toFixed(dec) + unit.suffix);
+    }
+    if (goal >= 1000) {
+      return (n) => sym() + new Intl.NumberFormat('en-GB').format(Math.round(n));
+    }
+    return (n) => sym() + stripZeros(n.toFixed(2));
   }
 
   function fmtPercent(p) {
@@ -300,11 +316,15 @@
       seed = (seed * 16807) % 2147483647;
       return (seed - 1) / 2147483646;
     };
-    for (let i = 0; i < 70; i++) {
+    // Dense, and heaviest right under the tank: half the stones are spread
+    // evenly, half cluster towards the middle, so the ground thins out
+    // naturally towards the edges instead of ending in a hard line.
+    for (let i = 0; i < 200; i++) {
       const c = document.createElementNS(SVG_NS, 'circle');
-      c.setAttribute('cx', (16 + rnd() * 308).toFixed(1));
+      const spread = i % 2 ? rnd() : (rnd() + rnd()) / 2;
+      c.setAttribute('cx', (-14 + spread * 300).toFixed(1));
       c.setAttribute('cy', (457 + rnd() * 21).toFixed(1));
-      c.setAttribute('r', (0.8 + rnd() * 1.0).toFixed(2));
+      c.setAttribute('r', (0.7 + rnd() * 0.9).toFixed(2));
       g.appendChild(c);
     }
   })();
@@ -313,6 +333,7 @@
   // every 5%, bottom = nothing poured, top = the target value.
   function renderTicks() {
     tickGroup.textContent = '';
+    const fmtTick = tickFormatter(state.goal);
     for (let i = 0; i <= 20; i++) {
       const major = i % 5 === 0;
       const y = GEO.y1 - (i / 20) * GEO.h;
