@@ -3446,19 +3446,19 @@ main > .newsletter-signup:last-child { margin-bottom: 0; }
 .page-fill-the-tank.is-focus .layout { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 901px) {
   /* Focus view layout: the tank and the figures as a centred pair, with the
-     progress line centred underneath both. The figures line up with the
-     drawing itself: hero number level with the funnel, pour box level with
-     the tank's feet. --stage-w sets the tank size (as far as the window
-     height allows) and so those two insets (8 and 25 units of the
-     340-wide drawing). */
+     progress line centred underneath both. Spacing is kept even: the same
+     --space above and below the drawing, and the figures centred against it.
+     --stage-w sets the tank size, as far as the window height allows. */
   .page-fill-the-tank.is-focus .tank-card {
     --stage-w: clamp(370px, calc((100vh - 236px) * 340 / 480), 500px);
+    --space: 36px;
     display: grid;
     grid-template-columns: var(--stage-w) minmax(0, 400px);
-    grid-template-rows: auto 1fr auto auto;
+    /* the two 1fr rows are equal, which centres the figures */
+    grid-template-rows: auto 1fr auto auto 1fr auto;
     justify-content: center;
     column-gap: clamp(48px, 6vw, 96px);
-    padding-top: 20px;
+    padding-block: 26px;
   }
   .page-fill-the-tank.is-focus .tank-body { display: contents; }
 
@@ -3469,7 +3469,7 @@ main > .newsletter-signup:last-child { margin-bottom: 0; }
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: 2px 16px;
-    margin-bottom: 28px;
+    margin-bottom: calc(var(--space) - var(--stage-w) * 8 / 340);
     padding-bottom: 10px;
     border-bottom: 2px solid var(--card-border);
   }
@@ -3480,54 +3480,49 @@ main > .newsletter-signup:last-child { margin-bottom: 0; }
 
   .page-fill-the-tank.is-focus .tank-stage {
     grid-column: 1;
-    grid-row: 2 / 4;
-    align-self: start;
+    grid-row: 2 / 6;
+    align-self: center;
     width: var(--stage-w);
     max-width: 100%;
     margin: 0;
   }
   .page-fill-the-tank.is-focus .tank-message {
     grid-column: 1 / -1;
-    grid-row: 4;
-    margin-top: 22px; /* same gap as the normal view */
+    grid-row: 6;
+    /* (less the text's own line spacing) */
+    margin-top: calc(var(--space) - 4px - var(--stage-w) * 2 / 340);
   }
 
   /* Figures: one 16px rhythm */
-  .page-fill-the-tank.is-focus .tank-readout {
-    grid-column: 2;
-    grid-row: 2;
-    margin-top: calc(var(--stage-w) * 8 / 340);
-    display: flex;
-    flex-direction: column;
-  }
+  .page-fill-the-tank.is-focus .tank-readout { grid-column: 2; grid-row: 3; }
   .page-fill-the-tank.is-focus .tank-hero { margin-bottom: 16px; }
   .page-fill-the-tank.is-focus .tank-hero-number { font-size: 4rem; line-height: 0.9; }
   /* Countdown stays centred and stacked as in the normal view, just a
-     little tighter so the column still ends level with the tank's feet. */
+     little tighter. */
   .page-fill-the-tank.is-focus .tank-countdown { padding-block: 12px; gap: 2px; }
-  /* On taller screens the table rows share the spare height, so the gaps
-     stay the same and the column still runs from funnel to feet. */
-  .page-fill-the-tank.is-focus .tank-ledger {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    margin-top: 16px;
-  }
+  /* Table rows open up a little on taller screens */
+  .page-fill-the-tank.is-focus .tank-ledger { margin-top: 16px; }
   .page-fill-the-tank.is-focus .tank-ledger .ledger-row {
-    flex: 1 0 auto;
-    align-items: center;
-    padding-block: 5px;
+    padding-block: clamp(5px, calc((100vh - 760px) * 0.09), 13px);
   }
   .page-fill-the-tank.is-focus .pour-area {
     grid-column: 2;
-    grid-row: 3;
-    margin: 16px 0 calc(var(--stage-w) * 25 / 340);
+    grid-row: 4;
+    /* balances the blank space built into the big number's line */
+    margin: 16px 0 2px;
     padding-top: 12px;
   }
-  .page-fill-the-tank.is-focus .pour-area h2 { margin-bottom: 10px; }
-  /* The message line keeps its space when empty, so the table rows don't
-     squeeze up when it appears and spread out again when it clears. */
-  .page-fill-the-tank.is-focus .pour-status { margin-top: 12px; min-height: 1lh; font-size: 0.8rem; }
+  /* The message sits below the pour box without taking up any room, so
+     nothing moves when it appears. */
+  .page-fill-the-tank.is-focus .pour-area { position: relative; }
+  .page-fill-the-tank.is-focus .pour-status {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 10px;
+    font-size: 0.8rem;
+  }
 }
 
 @media (max-width: 700px) {
