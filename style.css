@@ -3223,7 +3223,7 @@ main > .newsletter-signup:last-child { margin-bottom: 0; }
      --stage-w drives the tank size (as far as the window height allows) and
      so those two insets (8 and 25 units of the 340-wide drawing). */
   .page-fill-the-tank.is-focus .tank-card {
-    --stage-w: clamp(370px, calc((100vh - 200px) * 340 / 480), 500px);
+    --stage-w: clamp(370px, calc((100vh - 236px) * 340 / 480), 500px);
     display: grid;
     grid-template-columns: var(--stage-w) minmax(0, 400px);
     grid-template-rows: auto 1fr auto auto;
@@ -3240,7 +3240,7 @@ main > .newsletter-signup:last-child { margin-bottom: 0; }
     grid-template-columns: 1fr auto;
     align-items: center;
     gap: 2px 16px;
-    margin-bottom: 12px;
+    margin-bottom: 28px;
     padding-bottom: 10px;
     border-bottom: 2px solid var(--card-border);
   }
@@ -3287,7 +3287,7 @@ main > .newsletter-signup:last-child { margin-bottom: 0; }
   .page-fill-the-tank.is-focus .tank-ledger .ledger-row {
     flex: 1 0 auto;
     align-items: center;
-    padding-block: 7px;
+    padding-block: 5px;
   }
   .page-fill-the-tank.is-focus .pour-area {
     grid-column: 2;
