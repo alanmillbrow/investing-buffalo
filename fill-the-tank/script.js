@@ -498,8 +498,8 @@
     if (sim.pour) {
       stepPour(dt);
     } else {
-      // Everything else (loading a saved tank, removing a pour, changing
-      // the goal) eases towards the new figures.
+      // Everything else (removing a pour, changing the goal) eases towards
+      // the new figures.
       const k = 1 - Math.exp(-dt * 2.2);
       sim.level += (sim.target - sim.level) * k;
       if (Math.abs(sim.target - sim.level) < 0.0004) sim.level = sim.target;
@@ -851,6 +851,16 @@
   currencyButtons.forEach((b) => b.classList.toggle('active', b.dataset.currency === state.currency));
 
   update();
+
+  // A saved tank arrives already filled: the stream and the counting are kept
+  // for money being added. One slosh on arrival shows that it's liquid.
+  sim.level = sim.target;
+  sim.shown = sim.shownTarget;
+  if (!reducedMotion && sim.level > 0) {
+    sim.tiltV = 0.5;
+    sim.boost = 0.9;
+  }
+  drawHero();
   draw();
   if (!reducedMotion) requestAnimationFrame((now) => {
     lastFrame = now;
