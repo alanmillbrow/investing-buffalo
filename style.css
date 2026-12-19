@@ -3226,7 +3226,7 @@ main > .newsletter-signup:last-child { margin-bottom: 0; }
     --stage-w: clamp(370px, calc((100vh - 200px) * 340 / 480), 500px);
     display: grid;
     grid-template-columns: var(--stage-w) minmax(0, 400px);
-    grid-template-rows: auto auto 1fr auto auto;
+    grid-template-rows: auto 1fr auto auto;
     justify-content: center;
     column-gap: clamp(48px, 6vw, 96px);
     padding-top: 20px;
@@ -3251,14 +3251,15 @@ main > .newsletter-signup:last-child { margin-bottom: 0; }
 
   .page-fill-the-tank.is-focus .tank-stage {
     grid-column: 1;
-    grid-row: 2 / 5;
+    grid-row: 2 / 4;
+    align-self: start;
     width: var(--stage-w);
     max-width: 100%;
     margin: 0;
   }
   .page-fill-the-tank.is-focus .tank-message {
     grid-column: 1 / -1;
-    grid-row: 5;
+    grid-row: 4;
     margin-top: 22px; /* same gap as the normal view */
   }
 
@@ -3267,19 +3268,31 @@ main > .newsletter-signup:last-child { margin-bottom: 0; }
     grid-column: 2;
     grid-row: 2;
     margin-top: calc(var(--stage-w) * 8 / 340);
+    display: flex;
+    flex-direction: column;
   }
   .page-fill-the-tank.is-focus .tank-hero { margin-bottom: 16px; }
   .page-fill-the-tank.is-focus .tank-hero-number { font-size: 4rem; line-height: 0.9; }
   /* Countdown stays centred and stacked as in the normal view, just a
      little tighter so the column still ends level with the tank's feet. */
   .page-fill-the-tank.is-focus .tank-countdown { padding-block: 12px; gap: 2px; }
-  .page-fill-the-tank.is-focus .tank-ledger { margin-top: 16px; }
-  .page-fill-the-tank.is-focus .tank-ledger .ledger-row { padding-block: clamp(7px, 1.1vh, 14px); }
+  /* On taller screens the table rows share the spare height, so the gaps
+     stay the same and the column still runs from funnel to feet. */
+  .page-fill-the-tank.is-focus .tank-ledger {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-top: 16px;
+  }
+  .page-fill-the-tank.is-focus .tank-ledger .ledger-row {
+    flex: 1 0 auto;
+    align-items: center;
+    padding-block: 7px;
+  }
   .page-fill-the-tank.is-focus .pour-area {
     grid-column: 2;
-    grid-row: 4;
-    align-self: end;
-    margin: 12px 0 calc(var(--stage-w) * 25 / 340);
+    grid-row: 3;
+    margin: 16px 0 calc(var(--stage-w) * 25 / 340);
     padding-top: 12px;
   }
   .page-fill-the-tank.is-focus .pour-area h2 { margin-bottom: 10px; }
