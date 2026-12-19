@@ -3531,6 +3531,9 @@ main > .newsletter-signup:last-child { margin-bottom: 0; }
     gap: 22px;
   }
   .page-fill-the-tank .tank-stage { max-width: 300px; }
+  /* Under the goal's name: date on the left, Focus view at the right edge */
+  .page-fill-the-tank .tank-head-side { flex: 1 1 100%; }
+  .page-fill-the-tank .view-toggle { margin-left: auto; }
   .page-fill-the-tank .pour-row { flex-direction: column; }
   .page-fill-the-tank .pour-btn { padding: 14px 26px; }
 }
