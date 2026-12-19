@@ -3211,93 +3211,6 @@ main > .newsletter-signup:last-child { margin-bottom: 0; }
   background: var(--badge-free-text);
 }
 
-/* Focus view: just the tank (with its pour box) and the pours list */
-.page-fill-the-tank.is-focus .formula-summary,
-.page-fill-the-tank.is-focus .inputs-card,
-.page-fill-the-tank.is-focus .share-card { display: none; }
-.page-fill-the-tank.is-focus .layout { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 901px) {
-  /* Focus view layout. Two columns, centred as a pair (the progress line
-     centred underneath both): the tank and the figures. The figures line up with the drawing itself:
-     hero number level with the funnel, pour box level with the tank's feet.
-     --stage-w drives the tank size (as far as the window height allows) and
-     so those two insets (8 and 25 units of the 340-wide drawing). */
-  .page-fill-the-tank.is-focus .tank-card {
-    --stage-w: clamp(370px, calc((100vh - 236px) * 340 / 480), 500px);
-    display: grid;
-    grid-template-columns: var(--stage-w) minmax(0, 400px);
-    grid-template-rows: auto 1fr auto auto;
-    justify-content: center;
-    column-gap: clamp(48px, 6vw, 96px);
-    padding-top: 20px;
-  }
-  .page-fill-the-tank.is-focus .tank-body { display: contents; }
-
-  /* Header: the date belongs with the goal's name, the switch stands alone */
-  .page-fill-the-tank.is-focus .tank-head {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 2px 16px;
-    margin-bottom: 28px;
-    padding-bottom: 10px;
-    border-bottom: 2px solid var(--card-border);
-  }
-  .page-fill-the-tank.is-focus .tank-head h2 { grid-area: 1 / 1; font-size: 1.5rem; }
-  .page-fill-the-tank.is-focus .tank-head-side { display: contents; }
-  .page-fill-the-tank.is-focus .tank-head-date { grid-area: 2 / 1; }
-  .page-fill-the-tank.is-focus .view-toggle { grid-area: 1 / 2 / 3 / 3; }
-
-  .page-fill-the-tank.is-focus .tank-stage {
-    grid-column: 1;
-    grid-row: 2 / 4;
-    align-self: start;
-    width: var(--stage-w);
-    max-width: 100%;
-    margin: 0;
-  }
-  .page-fill-the-tank.is-focus .tank-message {
-    grid-column: 1 / -1;
-    grid-row: 4;
-    margin-top: 22px; /* same gap as the normal view */
-  }
-
-  /* Figures: one 16px rhythm */
-  .page-fill-the-tank.is-focus .tank-readout {
-    grid-column: 2;
-    grid-row: 2;
-    margin-top: calc(var(--stage-w) * 8 / 340);
-    display: flex;
-    flex-direction: column;
-  }
-  .page-fill-the-tank.is-focus .tank-hero { margin-bottom: 16px; }
-  .page-fill-the-tank.is-focus .tank-hero-number { font-size: 4rem; line-height: 0.9; }
-  /* Countdown stays centred and stacked as in the normal view, just a
-     little tighter so the column still ends level with the tank's feet. */
-  .page-fill-the-tank.is-focus .tank-countdown { padding-block: 12px; gap: 2px; }
-  /* On taller screens the table rows share the spare height, so the gaps
-     stay the same and the column still runs from funnel to feet. */
-  .page-fill-the-tank.is-focus .tank-ledger {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    margin-top: 16px;
-  }
-  .page-fill-the-tank.is-focus .tank-ledger .ledger-row {
-    flex: 1 0 auto;
-    align-items: center;
-    padding-block: 5px;
-  }
-  .page-fill-the-tank.is-focus .pour-area {
-    grid-column: 2;
-    grid-row: 3;
-    margin: 16px 0 calc(var(--stage-w) * 25 / 340);
-    padding-top: 12px;
-  }
-  .page-fill-the-tank.is-focus .pour-area h2 { margin-bottom: 10px; }
-  .page-fill-the-tank.is-focus .pour-status:empty { display: none; }
-}
 .page-fill-the-tank .tank-body {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -3524,6 +3437,95 @@ main > .newsletter-signup:last-child { margin-bottom: 0; }
 .page-fill-the-tank .pour-remove:focus-visible {
   color: var(--badge-free-bg);
   border-color: currentColor;
+}
+
+/* Focus view: just the tank (with its pour box) and the pours list */
+.page-fill-the-tank.is-focus .formula-summary,
+.page-fill-the-tank.is-focus .inputs-card,
+.page-fill-the-tank.is-focus .share-card { display: none; }
+.page-fill-the-tank.is-focus .layout { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 901px) {
+  /* Focus view layout: the tank and the figures as a centred pair, with the
+     progress line centred underneath both. The figures line up with the
+     drawing itself: hero number level with the funnel, pour box level with
+     the tank's feet. --stage-w sets the tank size (as far as the window
+     height allows) and so those two insets (8 and 25 units of the
+     340-wide drawing). */
+  .page-fill-the-tank.is-focus .tank-card {
+    --stage-w: clamp(370px, calc((100vh - 236px) * 340 / 480), 500px);
+    display: grid;
+    grid-template-columns: var(--stage-w) minmax(0, 400px);
+    grid-template-rows: auto 1fr auto auto;
+    justify-content: center;
+    column-gap: clamp(48px, 6vw, 96px);
+    padding-top: 20px;
+  }
+  .page-fill-the-tank.is-focus .tank-body { display: contents; }
+
+  /* Header: the date belongs with the goal's name, the switch stands alone */
+  .page-fill-the-tank.is-focus .tank-head {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2px 16px;
+    margin-bottom: 28px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--card-border);
+  }
+  .page-fill-the-tank.is-focus .tank-head h2 { grid-area: 1 / 1; font-size: 1.5rem; }
+  .page-fill-the-tank.is-focus .tank-head-side { display: contents; }
+  .page-fill-the-tank.is-focus .tank-head-date { grid-area: 2 / 1; }
+  .page-fill-the-tank.is-focus .view-toggle { grid-area: 1 / 2 / 3 / 3; }
+
+  .page-fill-the-tank.is-focus .tank-stage {
+    grid-column: 1;
+    grid-row: 2 / 4;
+    align-self: start;
+    width: var(--stage-w);
+    max-width: 100%;
+    margin: 0;
+  }
+  .page-fill-the-tank.is-focus .tank-message {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    margin-top: 22px; /* same gap as the normal view */
+  }
+
+  /* Figures: one 16px rhythm */
+  .page-fill-the-tank.is-focus .tank-readout {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: calc(var(--stage-w) * 8 / 340);
+    display: flex;
+    flex-direction: column;
+  }
+  .page-fill-the-tank.is-focus .tank-hero { margin-bottom: 16px; }
+  .page-fill-the-tank.is-focus .tank-hero-number { font-size: 4rem; line-height: 0.9; }
+  /* Countdown stays centred and stacked as in the normal view, just a
+     little tighter so the column still ends level with the tank's feet. */
+  .page-fill-the-tank.is-focus .tank-countdown { padding-block: 12px; gap: 2px; }
+  /* On taller screens the table rows share the spare height, so the gaps
+     stay the same and the column still runs from funnel to feet. */
+  .page-fill-the-tank.is-focus .tank-ledger {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    margin-top: 16px;
+  }
+  .page-fill-the-tank.is-focus .tank-ledger .ledger-row {
+    flex: 1 0 auto;
+    align-items: center;
+    padding-block: 5px;
+  }
+  .page-fill-the-tank.is-focus .pour-area {
+    grid-column: 2;
+    grid-row: 3;
+    margin: 16px 0 calc(var(--stage-w) * 25 / 340);
+    padding-top: 12px;
+  }
+  .page-fill-the-tank.is-focus .pour-area h2 { margin-bottom: 10px; }
+  .page-fill-the-tank.is-focus .pour-status:empty { display: none; }
 }
 
 @media (max-width: 700px) {

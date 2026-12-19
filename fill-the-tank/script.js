@@ -106,16 +106,7 @@
   }
 
   // Whole amounts show no decimals; anything with pence shows both digits.
-  function fmtMoney(n) {
-    const isWhole = Math.abs(n - Math.round(n)) < 0.005;
-    const s = new Intl.NumberFormat('en-GB', {
-      minimumFractionDigits: isWhole ? 0 : 2,
-      maximumFractionDigits: isWhole ? 0 : 2,
-    }).format(Math.abs(n));
-    return (n < 0 ? '-' : '') + sym() + s;
-  }
-
-  // Plain number for the input boxes (no symbol — that's the prefix).
+  // No symbol, as used in the input boxes (where the symbol is the prefix).
   function fmtPlain(n) {
     const isWhole = Math.abs(n - Math.round(n)) < 0.005;
     return new Intl.NumberFormat('en-GB', {
@@ -123,6 +114,8 @@
       maximumFractionDigits: isWhole ? 0 : 2,
     }).format(n);
   }
+
+  const fmtMoney = (n) => (n < 0 ? '-' : '') + sym() + fmtPlain(Math.abs(n));
 
   // Short labels for the tank's scale — they have to fit beside the glass.
   // Every label copies the format of the top one (the target): same unit
@@ -187,7 +180,7 @@
   }
 
   // Order mirrors the form, top to bottom, with the pours last. Pours are
-  // packed as DDMMYYYY-amount pairs joined by underscores (both unescaped
+  // packed as YYYYMMDD-amount pairs joined by underscores (both unescaped
   // characters in a query string) so a long history stays a sensible length.
   function currentParams() {
     const p = new URLSearchParams();
@@ -290,9 +283,10 @@
   const tickGroup = $('tickGroup');
 
   // The liquid is driven by a tiny bit of physics rather than canned CSS:
-  // the level eases up to its target, a damped oscillator tilts the surface
-  // (idly forced so it never quite sits still, and kicked by each pour or
-  // tap), and the wave heights swell while liquid is landing.
+  // the level follows the pour (or eases to its target after any other
+  // change), a damped oscillator tilts the surface (idly forced so it never
+  // quite sits still, and kicked by each pour or tap), and the wave heights
+  // swell while liquid is landing.
   const sim = {
     t: 0,
     level: 0, // 0..1 fraction of the tank, as currently drawn
@@ -302,7 +296,7 @@
     tilt: 0,
     tiltV: 0,
     boost: 0,
-    pourTimer: 0,
+    pour: null, // the pour in progress; the stream runs for as long as it does
     stream: 0,
     bubbleClock: 0,
     visible: true,
@@ -463,16 +457,57 @@
     }
   }
 
+  // Pouring speed, in pounds a second. One smooth curve from start to finish:
+  // it builds up to a steady flow, then eases down as less is left to pour,
+  // ending with single pounds, each a little slower than the one before.
+  function pourSpeed(pr) {
+    const x = clamp(pr.t / 0.35, 0, 1);
+    const flow = pr.speed * x * x * (3 - 2 * x); // the run-up
+    const r = pr.remaining;
+    const brake = 2.2 + 1.6 * r + (3.4 * r * r) / (r + 150);
+    // A soft "whichever is slower", so there's no corner in the curve
+    return flow > 0 ? (flow * brake) / Math.hypot(flow, brake) : 0;
+  }
+
+  function stepPour(dt) {
+    const pr = sim.pour;
+    let speed = 0;
+    for (let rem = dt; rem > 1e-6 && pr.remaining > 0; ) {
+      const h = Math.min(rem, 1 / 240);
+      rem -= h;
+      pr.t += h;
+      speed = pourSpeed(pr);
+      pr.remaining -= speed * h;
+    }
+    if (pr.remaining <= 0) {
+      sim.level = sim.target;
+      sim.shown = sim.shownTarget;
+      sim.pour = null;
+      return;
+    }
+    // Whole pounds on the counter; the liquid moves continuously with it
+    sim.shown = sim.shownTarget - Math.min(pr.added, Math.ceil(pr.remaining));
+    sim.level = pr.level + (sim.target - pr.level) * (1 - pr.remaining / pr.added);
+    // The stream thins as the pour slows
+    pr.stream = 0.35 + 0.65 * clamp(Math.log1p(speed / 10) / Math.log1p(pr.speed / 10), 0, 1);
+  }
+
   function step(dt) {
     sim.t += dt;
 
-    const k = 1 - Math.exp(-dt * 2.2);
-    sim.level += (sim.target - sim.level) * k;
-    if (Math.abs(sim.target - sim.level) < 0.0004) sim.level = sim.target;
-    sim.shown += (sim.shownTarget - sim.shown) * k;
-    // Snap the counter once it's within a hair of its target, rather than
-    // crawling through the last few pounds.
-    if (Math.abs(sim.shownTarget - sim.shown) < Math.max(0.5, sim.shownTarget * 0.0005)) sim.shown = sim.shownTarget;
+    if (sim.pour) {
+      stepPour(dt);
+    } else {
+      // Everything else (loading a saved tank, removing a pour, changing
+      // the goal) eases towards the new figures.
+      const k = 1 - Math.exp(-dt * 2.2);
+      sim.level += (sim.target - sim.level) * k;
+      if (Math.abs(sim.target - sim.level) < 0.0004) sim.level = sim.target;
+      sim.shown += (sim.shownTarget - sim.shown) * k;
+      // Snap the counter once it's within a hair of its target, rather than
+      // crawling through the last few pounds.
+      if (Math.abs(sim.shownTarget - sim.shown) < Math.max(0.5, sim.shownTarget * 0.0005)) sim.shown = sim.shownTarget;
+    }
 
     // Damped oscillator with a gentle idle forcing so the surface keeps
     // moving a little even when nothing is happening. Integrated in small
@@ -488,11 +523,8 @@
     }
 
     sim.boost *= Math.exp(-dt * 1.4);
-    if (sim.pourTimer > 0) {
-      sim.pourTimer -= dt;
-      sim.boost = Math.max(sim.boost, 0.5);
-    }
-    const streamGoal = sim.pourTimer > 0 ? 1 : 0;
+    if (sim.pour) sim.boost = Math.max(sim.boost, 0.5);
+    const streamGoal = sim.pour ? sim.pour.stream : 0;
     sim.stream += (streamGoal - sim.stream) * (1 - Math.exp(-dt * 9));
     if (sim.stream < 0.01 && streamGoal === 0) sim.stream = 0;
 
@@ -557,7 +589,10 @@
 
   function applyTarget(pourAmount) {
     const total = sumPours();
-    sim.target = state.goal > 0 ? clamp(total / state.goal, 0, 1) : 0;
+    const target = state.goal > 0 ? clamp(total / state.goal, 0, 1) : 0;
+    // A change that isn't a pour (say a removal) ends any pour in progress
+    if (!pourAmount && (target !== sim.target || total !== sim.shownTarget)) sim.pour = null;
+    sim.target = target;
     sim.shownTarget = total;
     if (reducedMotion) {
       sim.level = sim.target;
@@ -567,7 +602,18 @@
       drawHero();
       draw();
     } else if (pourAmount > 0) {
-      sim.pourTimer = 1.5 + Math.min(1.3, (pourAmount / Math.max(state.goal, 1)) * 3);
+      // Bigger pours flow for longer. It starts a beat late, as the stream
+      // reaches the tank.
+      const from = sim.shown < total ? sim.shown : total - pourAmount;
+      const added = total - from;
+      sim.pour = {
+        level: sim.level,
+        added,
+        remaining: added,
+        speed: added / (0.9 + Math.min(1.3, (pourAmount / Math.max(state.goal, 1)) * 3)),
+        t: -0.15,
+        stream: 1,
+      };
       sim.tiltV += (Math.random() < 0.5 ? -1 : 1) * 0.4;
       sim.boost = 1;
     }
@@ -689,12 +735,12 @@
   }
 
   // ---------- Pouring ----------
-  let pourTimer = null;
+  let pourStatusTimer = null;
   function setPourStatus(msg, { error = false, duration = 6000 } = {}) {
     pourStatus.textContent = msg;
     pourStatus.classList.toggle('is-error', error);
-    clearTimeout(pourTimer);
-    if (duration) pourTimer = setTimeout(() => { pourStatus.textContent = ''; }, duration);
+    clearTimeout(pourStatusTimer);
+    if (duration) pourStatusTimer = setTimeout(() => { pourStatus.textContent = ''; }, duration);
   }
 
   function pour() {
@@ -769,7 +815,6 @@
       currencyButtons.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       state.currency = btn.dataset.currency;
-      lastHeroText = '';
       update();
     });
   });

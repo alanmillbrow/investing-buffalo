@@ -135,7 +135,7 @@
             <!-- Back layer: everything that moves (liquid, stream, bubbles, level tag).
                  The inked outline sits in its own static layer on top, so the
                  hand-drawn wobble filter isn't re-run on every animation frame. -->
-            <svg id="tankSvg" class="tank-layer tank-layer-live" viewBox="-30 0 340 480" aria-hidden="true" focusable="false">
+            <svg class="tank-layer tank-layer-live" viewBox="-30 0 340 480" aria-hidden="true" focusable="false">
               <defs>
                 <clipPath id="tankClip">
                   <path d="M76 84 H196 V414 Q196 424 186 424 H86 Q76 424 76 414 Z"/>
@@ -178,7 +178,7 @@
                 <text id="levelTagText" class="tag-text" x="29" y="4.5" text-anchor="middle">0%</text>
               </g>
 
-              <g id="tankStamp" class="tank-stamp" transform="rotate(-9 136 252)">
+              <g class="tank-stamp" transform="rotate(-9 136 252)">
                 <rect x="60" y="228" width="152" height="48" rx="2"/>
                 <text x="136" y="259" text-anchor="middle">TANK FULL</text>
               </g>
