@@ -60,6 +60,7 @@
     unit: 'months',
     currency: 'GBP',
     pours: [], // [{ d: 'YYYY-MM-DD', a: amount }]
+    focus: false, // tank-only view
   };
 
   // ---------- Dates ----------
@@ -181,6 +182,7 @@
     if (q.has('date') && parseIso(q.get('date'))) state.date = q.get('date');
     if (UNITS[q.get('unit')]) state.unit = q.get('unit');
     if (CURRENCY_SYMBOLS[q.get('cur')]) state.currency = q.get('cur');
+    state.focus = q.get('view') === 'focus';
     if (q.has('p')) state.pours = parsePours(q.get('p'));
   }
 
@@ -195,6 +197,7 @@
     if (state.date) p.set('date', state.date);
     p.set('unit', state.unit);
     p.set('cur', state.currency);
+    if (state.focus) p.set('view', 'focus');
     if (state.pours.length) {
       p.set('p', state.pours.map((x) => `${x.d.replace(/-/g, '')}-${x.a}`).join('_'));
     }
@@ -771,8 +774,29 @@
     });
   });
 
+  // ---------- Focus view ----------
+  // Hides the key, the goal fields and the save card so the tank has the
+  // page to itself. Kept in the link, so a bookmark reopens the same view.
+  const focusToggle = $('focusToggle');
+  const tankCard = focusToggle.closest('.tank-card');
+
+  function applyView() {
+    document.body.classList.toggle('is-focus', state.focus);
+    focusToggle.setAttribute('aria-checked', String(state.focus));
+  }
+
+  focusToggle.addEventListener('click', () => {
+    state.focus = !state.focus;
+    applyView();
+    updateUrl();
+    // Content above the tank has just appeared or gone, so bring the card
+    // (and the switch with it) back to the top of the screen.
+    tankCard.scrollIntoView({ block: 'start', behavior: reducedMotion ? 'auto' : 'smooth' });
+  });
+
   // ---------- Init ----------
   readUrl();
+  applyView();
   if (!state.date) state.date = defaultTargetDate();
 
   nameInput.value = state.name;

@@ -121,7 +121,13 @@
       <div class="card tank-card">
         <div class="tank-head">
           <h2 id="tankGoalTitle">My goal</h2>
-          <span class="tank-head-date" id="tankHeadDate"></span>
+          <div class="tank-head-side">
+            <span class="tank-head-date" id="tankHeadDate"></span>
+            <button type="button" class="view-toggle" id="focusToggle" role="switch" aria-checked="false">
+              Focus view
+              <span class="view-toggle-track" aria-hidden="true"><span class="view-toggle-knob"></span></span>
+            </button>
+          </div>
         </div>
 
         <div class="tank-body">
