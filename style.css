@@ -3525,7 +3525,9 @@ main > .newsletter-signup:last-child { margin-bottom: 0; }
     padding-top: 12px;
   }
   .page-fill-the-tank.is-focus .pour-area h2 { margin-bottom: 10px; }
-  .page-fill-the-tank.is-focus .pour-status:empty { display: none; }
+  /* The message line keeps its space when empty, so the table rows don't
+     squeeze up when it appears and spread out again when it clears. */
+  .page-fill-the-tank.is-focus .pour-status { margin-top: 12px; min-height: 1lh; font-size: 0.8rem; }
 }
 
 @media (max-width: 700px) {
