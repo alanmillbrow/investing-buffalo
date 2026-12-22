@@ -1,5 +1,5 @@
 {
-  "savedAt": "2026-12-22T22:13:50.398Z",
+  "savedAt": "2026-12-22T23:00:46.917Z",
   "stocks": {
     "AAPL": {
       "symbol": "AAPL",
@@ -351,17 +351,17 @@
     },
     "RKLB": {
       "symbol": "RKLB",
-      "price": 56.25,
+      "price": 56.24,
       "pe": null,
       "athPrice": 151,
       "athDate": "2026-05-27",
       "daysSinceAth": 209,
-      "vsAth": -62.748344370860934,
-      "change12mo": -27.466150870406185,
+      "vsAth": -62.754966887417204,
+      "change12mo": -27.47904577691811,
       "dividendYield": null,
-      "change1mo": 23.844121532364593,
-      "change3yr": 934.0073529411765,
-      "change5yr": 368.75,
+      "change1mo": 23.822104799647732,
+      "change3yr": 933.8235294117646,
+      "change5yr": 368.6666666666667,
       "dividendPaid": null
     },
     "ASTS": {
@@ -609,39 +609,39 @@
   "commodities": {
     "BTC/USD": {
       "symbol": "BTC/USD",
-      "price": 48346.6,
+      "price": 48826.91,
       "athPrice": 126199.63,
       "athDate": "2025-10-06",
       "daysSinceAth": 442,
-      "vsAth": -61.690378965453384,
-      "change1mo": -21.093932080191834,
-      "change12mo": -45.44553258891057,
-      "change3yr": 10.627513121869763,
-      "change5yr": -4.814047250205667
+      "vsAth": -61.30978355483292,
+      "change1mo": -20.31002228131118,
+      "change12mo": -44.90354915590348,
+      "change3yr": 11.726566640164034,
+      "change5yr": -3.8684013316663246
     },
     "XAU/USD": {
       "symbol": "XAU/USD",
-      "price": 3599.61674,
+      "price": 3599.65573,
       "athPrice": 5595.45996,
       "athDate": "2026-01-29",
       "daysSinceAth": 327,
-      "vsAth": -35.66897510245074,
-      "change1mo": 1.8898803546745395,
-      "change12mo": -19.036053530244228,
-      "change3yr": 75.31739858068863,
-      "change5yr": 99.04210740087655
+      "vsAth": -35.66827828752795,
+      "change1mo": 1.890983996179171,
+      "change12mo": -19.035176552359946,
+      "change3yr": 75.31929756768207,
+      "change5yr": 99.04426336700519
     },
     "XAG/USD": {
       "symbol": "XAG/USD",
-      "price": 41.22312,
+      "price": 41.47753,
       "athPrice": 121.57769,
       "athDate": "2026-01-29",
       "daysSinceAth": 327,
-      "vsAth": -66.09318699837115,
-      "change1mo": 0.5223744114082663,
-      "change12mo": -39.889324236242444,
-      "change3yr": 70.57960399726896,
-      "change5yr": 80.09226736566187
+      "vsAth": -65.88392985588062,
+      "change1mo": 1.1427519392132064,
+      "change12mo": -39.51834899174233,
+      "change3yr": 71.63234229201582,
+      "change5yr": 81.20371341197028
     }
   },
   "reits": {
@@ -709,14 +709,14 @@
   "coveredCallEtfs": {
     "SPYI": {
       "symbol": "SPYI",
-      "price": 50.38,
+      "price": 50.41,
       "athPrice": 54.47,
       "athDate": "2026-08-14",
       "daysSinceAth": 130,
-      "vsAth": -7.508720396548552,
-      "change1mo": 5.331381977838186,
-      "change12mo": -5.229495861550026,
-      "change3yr": 4.78368948487149,
+      "vsAth": -7.4536442078208225,
+      "change1mo": 5.3941041187539165,
+      "change12mo": -5.173062452972159,
+      "change3yr": 4.846085488931544,
       "change5yr": null,
       "pe": null,
       "dividendYield": 12.566142828724885,
