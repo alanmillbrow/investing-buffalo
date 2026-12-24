@@ -1,5 +1,5 @@
 {
-  "savedAt": "2026-12-24T07:00:33.280Z",
+  "savedAt": "2026-12-24T08:00:30.877Z",
   "stocks": {
     "AAPL": {
       "symbol": "AAPL",
@@ -609,39 +609,39 @@
   "commodities": {
     "BTC/USD": {
       "symbol": "BTC/USD",
-      "price": 47641.81,
+      "price": 47793.51,
       "athPrice": 126199.63,
       "athDate": "2025-10-06",
       "daysSinceAth": 444,
-      "vsAth": -62.2488512842708,
-      "change1mo": -20.374030619066723,
-      "change12mo": -45.65745536215866,
-      "change3yr": 9.330064858209541,
-      "change5yr": -5.461007506616649
+      "vsAth": -62.12864490965623,
+      "change1mo": -20.120487364620935,
+      "change12mo": -45.484419030802634,
+      "change3yr": 9.678191237937575,
+      "change5yr": -5.159978533090103
     },
     "XAU/USD": {
       "symbol": "XAU/USD",
-      "price": 3653.40025,
+      "price": 3656.21953,
       "athPrice": 5595.45996,
       "athDate": "2026-01-29",
       "daysSinceAth": 329,
-      "vsAth": -34.70777601632592,
-      "change1mo": 2.795118522221918,
-      "change12mo": -18.444336245277064,
-      "change3yr": 77.93689552739372,
-      "change5yr": 102.01608600667005
+      "vsAth": -34.65739088230381,
+      "change1mo": 2.8744441372424183,
+      "change12mo": -18.381400832791012,
+      "change3yr": 78.07420704447219,
+      "change5yr": 102.1719791122658
     },
     "XAG/USD": {
       "symbol": "XAG/USD",
-      "price": 42.47883,
+      "price": 42.52076,
       "athPrice": 121.57769,
       "athDate": "2026-01-29",
       "daysSinceAth": 329,
-      "vsAth": -65.06034125175432,
-      "change1mo": 3.966041719236478,
-      "change12mo": -40.97299690349819,
-      "change3yr": 75.77568121159459,
-      "change5yr": 85.17362685265911
+      "vsAth": -65.02585301628942,
+      "change1mo": 4.068664511090389,
+      "change12mo": -40.91473253416796,
+      "change3yr": 75.9491858564542,
+      "change5yr": 85.35640802092416
     }
   },
   "reits": {
@@ -677,30 +677,30 @@
     },
     "BBOX": {
       "symbol": "BBOX",
-      "price": 148,
+      "price": 148.10001,
       "athPrice": 288,
       "athDate": "2021-10-27",
       "daysSinceAth": 1884,
-      "vsAth": -48.61111111111111,
-      "change1mo": 4.372355430183348,
-      "change12mo": -0.9370750292553585,
-      "change3yr": -12.63281656628197,
-      "change5yr": -38.6909668057567,
+      "vsAth": -48.57638541666667,
+      "change1mo": 4.442884344146676,
+      "change12mo": -0.870133927050467,
+      "change3yr": -12.573778782395445,
+      "change5yr": -38.64953764082592,
       "pe": null,
       "dividendYield": 5.697032760319721,
       "dividendPaid": 8.1699999
     },
     "SGRO": {
       "symbol": "SGRO",
-      "price": 964,
+      "price": 968,
       "athPrice": 1508,
       "athDate": "2022-01-04",
       "daysSinceAth": 1815,
-      "vsAth": -36.07427055702917,
-      "change1mo": 5.470459518599562,
-      "change12mo": 36.62131906523014,
-      "change3yr": 8.877341114132792,
-      "change5yr": -30.771992818671457,
+      "vsAth": -35.80901856763926,
+      "change1mo": 5.908096280087528,
+      "change12mo": 37.188212505334825,
+      "change3yr": 9.329114313776495,
+      "change5yr": -30.484739676840217,
       "pe": null,
       "dividendYield": 3.2854166666666664,
       "dividendPaid": 31.54
