@@ -1,5 +1,5 @@
 {
-  "savedAt": "2026-12-24T18:59:45.235Z",
+  "savedAt": "2026-12-24T19:02:08.046Z",
   "stocks": {
     "AAPL": {
       "symbol": "AAPL",
@@ -381,17 +381,17 @@
     },
     "PL": {
       "symbol": "PL",
-      "price": 12.58,
+      "price": 12.57,
       "pe": 38.91176470588235,
       "athPrice": 51.76,
       "athDate": "2026-05-28",
       "daysSinceAth": 210,
-      "vsAth": -75.69551777434313,
-      "change12mo": -38.09055118110236,
+      "vsAth": -75.71483771251933,
+      "change12mo": -38.139763779527556,
       "dividendYield": null,
-      "change1mo": 18.23308270676691,
-      "change3yr": 435.3191489361702,
-      "change5yr": 76.93389592123768,
+      "change1mo": 18.1390977443609,
+      "change3yr": 434.89361702127655,
+      "change5yr": 76.79324894514767,
       "dividendPaid": null
     },
     "LMT": {
@@ -441,17 +441,17 @@
     },
     "BA": {
       "symbol": "BA",
-      "price": 162.09,
+      "price": 162.22,
       "athPrice": 446.01001,
       "athDate": "2019-03-01",
       "daysSinceAth": 2855,
-      "vsAth": -63.657766335782476,
-      "change12mo": -25.7013201320132,
+      "vsAth": -63.62861900790075,
+      "change12mo": -25.641730839750643,
       "pe": null,
       "dividendYield": null,
-      "change1mo": -0.9169264624977077,
-      "change3yr": -37.763016433727536,
-      "change5yr": -20.629713054549015,
+      "change1mo": -0.8374595024145759,
+      "change3yr": -37.71310090615881,
+      "change5yr": -20.566056213886984,
       "dividendPaid": null
     }
   },
@@ -609,39 +609,39 @@
   "commodities": {
     "BTC/USD": {
       "symbol": "BTC/USD",
-      "price": 48682.48,
+      "price": 48693.46,
       "athPrice": 126199.63,
       "athDate": "2025-10-06",
       "daysSinceAth": 444,
-      "vsAth": -61.42422921525205,
-      "change1mo": -18.63471052279716,
-      "change12mo": -44.470417003870786,
-      "change3yr": 11.718230181819067,
-      "change5yr": -3.395932873262252
+      "vsAth": -61.41552871430764,
+      "change1mo": -18.616359138922316,
+      "change12mo": -44.457892686677056,
+      "change3yr": 11.743427463621389,
+      "change5yr": -3.3741444874394433
     },
     "XAU/USD": {
       "symbol": "XAU/USD",
-      "price": 3637.1042,
+      "price": 3637.15241,
       "athPrice": 5595.45996,
       "athDate": "2026-01-29",
       "daysSinceAth": 329,
-      "vsAth": -34.99901302126376,
-      "change1mo": 2.336599258915346,
-      "change12mo": -18.808116582328868,
-      "change3yr": 77.1432051710307,
-      "change5yr": 101.11499003768363
+      "vsAth": -34.998151429896026,
+      "change1mo": 2.3379557357108873,
+      "change12mo": -18.807040379810513,
+      "change3yr": 77.14555321316854,
+      "change5yr": 101.11765582704146
     },
     "XAG/USD": {
       "symbol": "XAG/USD",
-      "price": 42.46044,
+      "price": 42.45944,
       "athPrice": 121.57769,
       "athDate": "2026-01-29",
       "daysSinceAth": 329,
-      "vsAth": -65.07546738221463,
-      "change1mo": 3.921032581573855,
-      "change12mo": -40.99855096388415,
-      "change3yr": 75.699584135063,
-      "change5yr": 85.09346120313862
+      "vsAth": -65.07628990154362,
+      "change1mo": 3.918585102636253,
+      "change12mo": -40.99994052671101,
+      "change3yr": 75.69544617549087,
+      "change5yr": 85.08910200523103
     }
   },
   "reits": {
@@ -739,14 +739,14 @@
     },
     "IDVO": {
       "symbol": "IDVO",
-      "price": 36.93,
+      "price": 36.87,
       "athPrice": 43.823,
       "athDate": "2026-02-25",
       "daysSinceAth": 302,
-      "vsAth": -15.729183305570135,
-      "change1mo": 1.9602429596907809,
-      "change12mo": -4.893123873293841,
-      "change3yr": 28.40304579117555,
+      "vsAth": -15.866097711247527,
+      "change1mo": 1.7945886250690188,
+      "change12mo": -5.047643574555758,
+      "change3yr": 28.194429957233748,
       "change5yr": null,
       "pe": null,
       "dividendYield": 6.843552378333792,
