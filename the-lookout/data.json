@@ -1,5 +1,5 @@
 {
-  "savedAt": "2026-12-25T12:00:31.141Z",
+  "savedAt": "2026-12-25T13:00:36.209Z",
   "stocks": {
     "AAPL": {
       "symbol": "AAPL",
@@ -336,15 +336,15 @@
   "spaceForce": {
     "SPCX": {
       "symbol": "SPCX",
-      "price": 155.10001,
+      "price": 155.14999,
       "pe": 183.33333333333331,
       "athPrice": 225.64,
       "athDate": "2026-06-16",
       "daysSinceAth": 192,
-      "vsAth": -31.26218312355965,
+      "vsAth": -31.24003279560361,
       "change12mo": null,
       "dividendYield": null,
-      "change1mo": 21.704339296924044,
+      "change1mo": 21.74355775266793,
       "change3yr": null,
       "change5yr": null,
       "dividendPaid": null
@@ -609,39 +609,39 @@
   "commodities": {
     "BTC/USD": {
       "symbol": "BTC/USD",
-      "price": 50341.79,
+      "price": 50273.56,
       "athPrice": 126199.63,
       "athDate": "2025-10-06",
       "daysSinceAth": 445,
-      "vsAth": -60.1093996868295,
-      "change1mo": -16.73263807392933,
-      "change12mo": -42.28531479466902,
-      "change3yr": 18.423939485444766,
-      "change5yr": -0.852493714804352
+      "vsAth": -60.163464821568816,
+      "change1mo": -16.84549326052909,
+      "change12mo": -42.36353753906409,
+      "change3yr": 18.263435351779826,
+      "change5yr": -0.9868718200294387
     },
     "XAU/USD": {
       "symbol": "XAU/USD",
-      "price": 3639.71477,
+      "price": 3640.05387,
       "athPrice": 5595.45996,
       "athDate": "2026-01-29",
       "daysSinceAth": 330,
-      "vsAth": -34.952357875508774,
-      "change1mo": 1.6279862251232835,
-      "change12mo": -19.033786267280934,
-      "change3yr": 76.0263692882729,
-      "change5yr": 101.25934244846763
+      "vsAth": -34.94629760517489,
+      "change1mo": 1.637454563250492,
+      "change12mo": -19.026242917097814,
+      "change3yr": 76.04276907385984,
+      "change5yr": 101.27809310541109
     },
     "XAG/USD": {
       "symbol": "XAG/USD",
-      "price": 42.45256,
+      "price": 42.46247,
       "athPrice": 121.57769,
       "athDate": "2026-01-29",
       "daysSinceAth": 330,
-      "vsAth": -65.08194883452714,
-      "change1mo": 4.190666502720452,
-      "change12mo": -41.00935317078187,
-      "change3yr": 75.30427601015836,
-      "change5yr": 85.05911072362683
+      "vsAth": -65.07379766797673,
+      "change1mo": 4.214988463634999,
+      "change12mo": -40.99558256872447,
+      "change3yr": 75.34519852166912,
+      "change5yr": 85.10231037489102
     }
   },
   "reits": {
