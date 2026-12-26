@@ -1,5 +1,5 @@
 {
-  "savedAt": "2026-12-26T19:31:23.096Z",
+  "savedAt": "2026-12-26T20:00:31.262Z",
   "stocks": {
     "AAPL": {
       "symbol": "AAPL",
@@ -609,27 +609,27 @@
   "commodities": {
     "BTC/USD": {
       "symbol": "BTC/USD",
-      "price": 49470.77,
+      "price": 49498.95,
       "athPrice": 126199.63,
       "athDate": "2025-10-06",
       "daysSinceAth": 446,
-      "vsAth": -60.79959188469888,
-      "change1mo": -18.334313350340846,
-      "change12mo": -43.3775676562867,
-      "change3yr": 13.89528843220772,
-      "change5yr": -2.424494209370261
+      "vsAth": -60.77726218373224,
+      "change1mo": -18.28779418256182,
+      "change12mo": -43.345313859884385,
+      "change3yr": 13.960166525433673,
+      "change5yr": -2.3689123424783576
     },
     "XAU/USD": {
       "symbol": "XAU/USD",
-      "price": 3639.70805,
+      "price": 3639.75594,
       "athPrice": 5595.45996,
       "athDate": "2026-01-29",
       "daysSinceAth": 331,
-      "vsAth": -34.95247797287428,
-      "change1mo": 2.0540902305386344,
-      "change12mo": -19.699861970640324,
-      "change3yr": 75.22857801791454,
-      "change5yr": 100.85858192517998
+      "vsAth": -34.95162210042872,
+      "change1mo": 2.055433022409296,
+      "change12mo": -19.698805409631206,
+      "change3yr": 75.23088361399147,
+      "change5yr": 100.86122475184527
     },
     "XAG/USD": {
       "symbol": "XAG/USD",
