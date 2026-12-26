@@ -1,5 +1,5 @@
 {
-  "savedAt": "2026-12-26T04:00:28.725Z",
+  "savedAt": "2026-12-26T05:00:37.416Z",
   "stocks": {
     "AAPL": {
       "symbol": "AAPL",
@@ -609,39 +609,39 @@
   "commodities": {
     "BTC/USD": {
       "symbol": "BTC/USD",
-      "price": 48930.8,
+      "price": 49050,
       "athPrice": 126199.63,
       "athDate": "2025-10-06",
       "daysSinceAth": 446,
-      "vsAth": -61.227461601908026,
-      "change1mo": -19.225688617396845,
-      "change12mo": -43.995597551366856,
-      "change3yr": 12.652129312292292,
-      "change5yr": -3.4895240413653106
+      "vsAth": -61.13300807617264,
+      "change1mo": -19.028914848792898,
+      "change12mo": -43.85916559497381,
+      "change3yr": 12.92656042345387,
+      "change5yr": -3.254415505754428
     },
     "XAU/USD": {
       "symbol": "XAU/USD",
-      "price": 3639.67991,
+      "price": 3639.79005,
       "athPrice": 5595.45996,
       "athDate": "2026-01-29",
       "daysSinceAth": 331,
-      "vsAth": -34.95298088059235,
-      "change1mo": 2.053301210633831,
-      "change12mo": -19.700482802271086,
-      "change3yr": 75.22722325755527,
-      "change5yr": 100.85702900928185
+      "vsAth": -34.95101249906898,
+      "change1mo": 2.056389435662763,
+      "change12mo": -19.698052866385822,
+      "change3yr": 75.23252579152717,
+      "change5yr": 100.86310712431452
     },
     "XAG/USD": {
       "symbol": "XAG/USD",
-      "price": 42.46081,
+      "price": 42.45942,
       "athPrice": 121.57769,
       "athDate": "2026-01-29",
       "daysSinceAth": 331,
-      "vsAth": -65.07516305006288,
-      "change1mo": 1.822408895741932,
-      "change12mo": -45.08239423777084,
-      "change3yr": 75.02755621509101,
-      "change5yr": 84.29170207067266
+      "vsAth": -65.07630635193019,
+      "change1mo": 1.8190756303528555,
+      "change12mo": -45.084192024294694,
+      "change3yr": 75.0218265009584,
+      "change5yr": 84.2856690848234
     }
   },
   "reits": {
@@ -862,15 +862,15 @@
     },
     "0P0000TKZI": {
       "symbol": "0P0000TKZI",
-      "price": 233.446,
+      "price": 233.66611,
       "athPrice": 234.4041,
       "athDate": "2026-08-13",
       "daysSinceAth": 135,
-      "vsAth": -0.40873858435070104,
-      "change1mo": 1.9130047042094034,
-      "change12mo": 5.050805050805046,
-      "change3yr": 21.29673993284678,
-      "change5yr": 13.824900231338367,
+      "vsAth": -0.31483664321571014,
+      "change1mo": 2.009095755096735,
+      "change12mo": 5.149854649854648,
+      "change3yr": 21.41110739010293,
+      "change5yr": 13.932222690450628,
       "pe": null,
       "dividendYield": null,
       "dividendPaid": null
@@ -937,15 +937,15 @@
     },
     "0P0000TKZM": {
       "symbol": "0P0000TKZM",
-      "price": 390.86551,
+      "price": 391.44089,
       "athPrice": 394.0513,
       "athDate": "2026-10-06",
       "daysSinceAth": 81,
-      "vsAth": -0.8084708767614912,
-      "change1mo": 3.8637619803297727,
-      "change12mo": 10.870874099254205,
-      "change3yr": 42.88109007164789,
-      "change5yr": 45.61843684960451,
+      "vsAth": -0.6624543555623346,
+      "change1mo": 4.016656338719817,
+      "change12mo": 11.034083392238985,
+      "change3yr": 43.09142052931716,
+      "change5yr": 45.83279686360148,
       "pe": null,
       "dividendYield": null,
       "dividendPaid": null
