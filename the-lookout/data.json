@@ -1,16 +1,16 @@
 {
-  "savedAt": "2026-12-27T09:00:32.203Z",
+  "savedAt": "2026-12-27T10:29:39.894Z",
   "stocks": {
     "AAPL": {
       "symbol": "AAPL",
       "price": 345.67001,
-      "pe": 37.654404682274254,
+      "pe": 38.536232998885176,
       "athPrice": 360.82999,
       "athDate": "2026-11-13",
       "daysSinceAth": 44,
       "vsAth": -4.201419067190069,
       "change12mo": 26.43380491711064,
-      "dividendYield": 0.31679297972545656,
+      "dividendYield": 0.30954377557948987,
       "change1mo": -3.5895575503553996,
       "change3yr": 78.56700588903811,
       "change5yr": 92.7993916447873,
@@ -19,13 +19,13 @@
     "GOOGL": {
       "symbol": "GOOGL",
       "price": 292.91,
-      "pe": 17.130987871437235,
+      "pe": 17.76288659793815,
       "athPrice": 408.60999,
       "athDate": "2026-05-18",
       "daysSinceAth": 223,
       "vsAth": -28.31550692140443,
       "change12mo": -6.570766273140688,
-      "dividendYield": 0.30797551445982213,
+      "dividendYield": 0.29701956232289783,
       "change1mo": 6.528226161195315,
       "change3yr": 108.87827141125297,
       "change5yr": 99.68368021706083,
@@ -34,13 +34,13 @@
     "NVDA": {
       "symbol": "NVDA",
       "price": 141.83,
-      "pe": 16.831942789034564,
+      "pe": 16.9046483909416,
       "athPrice": 243.37,
       "athDate": "2026-10-06",
       "daysSinceAth": 82,
       "vsAth": -41.722480174220316,
       "change12mo": -25.560279221120023,
-      "dividendYield": 0.5381673983854979,
+      "dividendYield": 0.5358527814989776,
       "change1mo": -5.754541447634963,
       "change3yr": 186.39796454101213,
       "change5yr": 367.74619088450635,
@@ -49,13 +49,13 @@
     "MSFT": {
       "symbol": "MSFT",
       "price": 466.63,
-      "pe": 25.06374667405765,
+      "pe": 25.86640798226164,
       "athPrice": 559.15002,
       "athDate": "2026-11-04",
       "daysSinceAth": 53,
       "vsAth": -16.54654684622922,
       "change12mo": -4.322238714035775,
-      "dividendYield": 0.8205241804826757,
+      "dividendYield": 0.7950624691940081,
       "change1mo": -5.3200790236364215,
       "change3yr": 24.341824770837782,
       "change5yr": 36.74139194139194,
@@ -64,7 +64,7 @@
     "AMZN": {
       "symbol": "AMZN",
       "price": 274.20999,
-      "pe": 25.76803118908382,
+      "pe": 26.726119883040937,
       "athPrice": 287.20001,
       "athDate": "2026-08-03",
       "daysSinceAth": 146,
@@ -79,13 +79,13 @@
     "META": {
       "symbol": "META",
       "price": 736.89001,
-      "pe": 37.126629494528395,
+      "pe": 33.01478539426523,
       "athPrice": 796.25,
       "athDate": "2025-08-15",
       "daysSinceAth": 499,
       "vsAth": -7.454943799058089,
       "change12mo": 11.096207121958928,
-      "dividendYield": 0.2947533813897375,
+      "dividendYield": 0.28498147233669247,
       "change1mo": 17.160071636985762,
       "change3yr": 105.65137012582689,
       "change5yr": 112.83866038934778,
@@ -94,7 +94,7 @@
     "TSLA": {
       "symbol": "TSLA",
       "price": 393.51999,
-      "pe": 228.68022674418606,
+      "pe": 228.79069186046513,
       "athPrice": 498.82999,
       "athDate": "2025-12-22",
       "daysSinceAth": 370,
@@ -116,7 +116,7 @@
       "daysSinceAth": 82,
       "vsAth": -5.295414651620998,
       "change12mo": 7.231530761541919,
-      "dividendYield": 0.7685010686357928,
+      "dividendYield": 1.0708834030202343,
       "pe": null,
       "change1mo": 1.6352660693751817,
       "change3yr": 55.28540141391679,
@@ -131,7 +131,7 @@
       "daysSinceAth": 82,
       "vsAth": -10.751640022437154,
       "change12mo": 9.128214763368305,
-      "dividendYield": 0.4560879051161556,
+      "dividendYield": 0.510979062144745,
       "pe": null,
       "change1mo": 4.585330106227889,
       "change3yr": 65.53368503607307,
@@ -163,7 +163,7 @@
       "daysSinceAth": 76,
       "vsAth": -2.271663285551864,
       "change12mo": 13.13032258064516,
-      "dividendYield": 0.6684395736514763,
+      "dividendYield": 0.9063178064692732,
       "pe": null,
       "change1mo": 3.9283089542685077,
       "change3yr": 54.03373155305691,
@@ -208,7 +208,7 @@
       "daysSinceAth": 82,
       "vsAth": -3.0960411401291728,
       "change12mo": 11.910166207232042,
-      "dividendYield": 1.0517602583865522,
+      "dividendYield": 1.3768999592617543,
       "pe": null,
       "change1mo": 3.3622954442336073,
       "change3yr": 47.389214095034696,
@@ -223,7 +223,7 @@
       "daysSinceAth": 23,
       "vsAth": -1.2553390978226882,
       "change12mo": 10.369119701909643,
-      "dividendYield": 3.0988022916441467,
+      "dividendYield": 3.0244258057709557,
       "pe": null,
       "change1mo": 1.8208185626812687,
       "change3yr": 41.259314456035774,
@@ -337,7 +337,7 @@
     "SPCX": {
       "symbol": "SPCX",
       "price": 155.14999,
-      "pe": 183.33333333333331,
+      "pe": 184.70236904761904,
       "athPrice": 225.64,
       "athDate": "2026-06-16",
       "daysSinceAth": 194,
@@ -382,7 +382,7 @@
     "PL": {
       "symbol": "PL",
       "price": 12.57,
-      "pe": 38.91176470588235,
+      "pe": 36.970588235294116,
       "athPrice": 51.76,
       "athDate": "2026-05-28",
       "daysSinceAth": 213,
@@ -397,13 +397,13 @@
     "LMT": {
       "symbol": "LMT",
       "price": 624.78998,
-      "pe": 33.963840112994355,
+      "pe": 35.29886892655367,
       "athPrice": 692,
       "athDate": "2026-03-02",
       "daysSinceAth": 300,
       "vsAth": -9.712430635838148,
       "change12mo": 29.34806974587101,
-      "dividendYield": 2.320513789366248,
+      "dividendYield": 2.2327502755405906,
       "change1mo": 3.121076780880706,
       "change3yr": 38.463747125329725,
       "change5yr": 76.61907561837457,
@@ -412,13 +412,13 @@
     "LHX": {
       "symbol": "LHX",
       "price": 274.75,
-      "pe": 22.019183486238532,
+      "pe": 22.914929107589657,
       "athPrice": 379.23001,
       "athDate": "2026-03-02",
       "daysSinceAth": 300,
       "vsAth": -27.5505648933216,
       "change12mo": -7.419884335339974,
-      "dividendYield": 1.8938675847934703,
+      "dividendYield": 1.8198362147406733,
       "change1mo": 3.2545394904662315,
       "change3yr": 30.26265882799166,
       "change5yr": 29.5013197586727,
@@ -427,13 +427,13 @@
     "NOC": {
       "symbol": "NOC",
       "price": 582.23999,
-      "pe": 22.030254616895874,
+      "pe": 22.877799214145384,
       "athPrice": 774,
       "athDate": "2026-03-03",
       "daysSinceAth": 299,
       "vsAth": -24.775195090439272,
       "change12mo": 0.843478185565587,
-      "dividendYield": 1.7336401709968492,
+      "dividendYield": 1.669414703033366,
       "change1mo": 3.69922188358534,
       "change3yr": 25.030064100456638,
       "change5yr": 51.10165445466626,
@@ -465,7 +465,7 @@
       "daysSinceAth": 111,
       "vsAth": -8.645833333333334,
       "change12mo": null,
-      "dividendYield": 6.615566037735849,
+      "dividendYield": 6.3968072976054735,
       "change1mo": -2.0658849804578447,
       "change3yr": null,
       "change5yr": null,
@@ -480,7 +480,7 @@
       "daysSinceAth": 2571,
       "vsAth": -6.097942528551205,
       "change12mo": 18.269977434832338,
-      "dividendYield": 7.44225568757662,
+      "dividendYield": 7.185962846374642,
       "change1mo": 1.9391440341309265,
       "change3yr": 21.329084759251884,
       "change5yr": 2.7637275778993002,
@@ -495,7 +495,7 @@
       "daysSinceAth": 142,
       "vsAth": -11.822391396829431,
       "change12mo": 14.019028320501178,
-      "dividendYield": 6.636597829787301,
+      "dividendYield": 6.363916701763463,
       "change1mo": 2.0170249611416757,
       "change3yr": 44.05874944370273,
       "change5yr": 62.74511124912576,
@@ -524,7 +524,7 @@
       "daysSinceAth": 1818,
       "vsAth": -32.38161795328629,
       "change12mo": 4.128686327077742,
-      "dividendYield": 6.612650287506533,
+      "dividendYield": 6.513903192584963,
       "change1mo": 3.90583755515449,
       "change3yr": 0.2581311306143521,
       "change5yr": -29.89169675090253,
@@ -539,7 +539,7 @@
       "daysSinceAth": 7160,
       "vsAth": -8.336317233154448,
       "change12mo": 12.499995425936826,
-      "dividendYield": 5.438311479460071,
+      "dividendYield": 5.230288842838638,
       "change1mo": 2.8364944384133035,
       "change3yr": 77.34194686991108,
       "change5yr": 42.50695059777459,
@@ -554,7 +554,7 @@
       "daysSinceAth": 3784,
       "vsAth": -7.679345209436687,
       "change12mo": 22.680742162507997,
-      "dividendYield": 4.61357915618888,
+      "dividendYield": 4.3056062059973925,
       "change1mo": 9.72818311874106,
       "change3yr": 113.29254727474971,
       "change5yr": 137.90322580645162,
@@ -569,7 +569,7 @@
       "daysSinceAth": 7195,
       "vsAth": -90.05691660368161,
       "change12mo": -7.5448346868403595,
-      "dividendYield": 6.0469938847096385,
+      "dividendYield": 5.852842809364549,
       "change1mo": -0.33333333333333337,
       "change3yr": 174.18614056918202,
       "change5yr": 164.25099425541316,
@@ -584,7 +584,7 @@
       "daysSinceAth": 3491,
       "vsAth": -19.909279185107387,
       "change12mo": 7.236061684460261,
-      "dividendYield": 5.491892027027028,
+      "dividendYield": 6.75000017699115,
       "change1mo": -1.7177647314633615,
       "change3yr": 98.02847754654984,
       "change5yr": 64.36363636363637,
@@ -599,7 +599,7 @@
       "daysSinceAth": 4791,
       "vsAth": -28.154205607476634,
       "change12mo": -4.857676211086757,
-      "dividendYield": 4.488859617009842,
+      "dividendYield": 4.455284552845528,
       "change1mo": -9.771124113002463,
       "change3yr": 2.7054142520178432,
       "change5yr": 11.85886183553517,
@@ -657,7 +657,7 @@
       "change3yr": 1.7587911290119673,
       "change5yr": -4.506159169343491,
       "pe": null,
-      "dividendYield": 5.737931310344828,
+      "dividendYield": 5.706447462277092,
       "dividendPaid": 41.2
     },
     "BLND": {
@@ -672,7 +672,7 @@
       "change3yr": 9.413506885497958,
       "change5yr": -15.685526611679698,
       "pe": null,
-      "dividendYield": 5.362318719150391,
+      "dividendYield": 5.333333333333333,
       "dividendPaid": 23.12
     },
     "BBOX": {
@@ -687,7 +687,7 @@
       "change3yr": -12.47058823529411,
       "change5yr": -38.35956662632836,
       "pe": null,
-      "dividendYield": 5.697032760319721,
+      "dividendYield": 5.547714986559139,
       "dividendPaid": 8.1699999
     },
     "SGRO": {
@@ -702,7 +702,7 @@
       "change3yr": 7.9358012936268265,
       "change5yr": -30.45601292639138,
       "pe": null,
-      "dividendYield": 3.2854166666666664,
+      "dividendYield": 3.2569185614019296,
       "dividendPaid": 31.54
     }
   },
@@ -719,7 +719,7 @@
       "change3yr": 5.981134031305064,
       "change5yr": null,
       "pe": null,
-      "dividendYield": 12.566142828724885,
+      "dividendYield": 11.316510172143976,
       "dividendPaid": 6.310000000000001
     },
     "GPIQ": {
@@ -734,7 +734,7 @@
       "change3yr": 20.036347114947752,
       "change5yr": null,
       "pe": null,
-      "dividendYield": 10.950685714285715,
+      "dividendYield": 10.880223315669946,
       "dividendPaid": 5.66091
     },
     "IDVO": {
@@ -749,7 +749,7 @@
       "change3yr": 28.507197378969014,
       "change5yr": null,
       "pe": null,
-      "dividendYield": 6.843552378333792,
+      "dividendYield": 6.750745863845946,
       "dividendPaid": 2.418
     },
     "MLPI": {
@@ -764,7 +764,7 @@
       "change3yr": null,
       "change5yr": null,
       "pe": null,
-      "dividendYield": 15.128900949796472,
+      "dividendYield": 13.506419939577041,
       "dividendPaid": 5.343000000000001
     },
     "SCHD": {
@@ -793,7 +793,7 @@
       "change3yr": 24.589266155531206,
       "change5yr": 18.73695198329854,
       "pe": null,
-      "dividendYield": 6.7198024247867085,
+      "dividendYield": 6.578021978021978,
       "dividendPaid": 2.985
     },
     "JEPI": {
@@ -808,7 +808,7 @@
       "change3yr": 3.783195707530016,
       "change5yr": -9.928964483030784,
       "pe": null,
-      "dividendYield": 8.182788051209103,
+      "dividendYield": 8.06519439072565,
       "dividendPaid": 4.58
     }
   },
@@ -825,7 +825,7 @@
       "change3yr": 36.87106918238993,
       "change5yr": 29.44237918215614,
       "pe": null,
-      "dividendYield": 3.0915472360339282,
+      "dividendYield": 3.035611717403791,
       "dividendPaid": 1.048
     },
     "NOBL": {
@@ -840,7 +840,7 @@
       "change3yr": 23.4238959404175,
       "change5yr": 20.4422151704371,
       "pe": null,
-      "dividendYield": 1.5101218047692573,
+      "dividendYield": 1.9462859085500595,
       "dividendPaid": 2.0260000000000002
     }
   },
@@ -887,7 +887,7 @@
       "change3yr": 13.565092012648583,
       "change5yr": 3.561300044532806,
       "pe": null,
-      "dividendYield": 22626.83220911112,
+      "dividendYield": 22425.88286536812,
       "dividendPaid": 0.00041226
     },
     "0P0000TKZH": {
@@ -902,7 +902,7 @@
       "change3yr": 4.140294255401329,
       "change5yr": -8.770015551283374,
       "pe": null,
-      "dividendYield": 31358.619308499685,
+      "dividendYield": 31216.38917188595,
       "dividendPaid": 0.00043956
     },
     "0P0000TKZK": {
@@ -932,7 +932,7 @@
       "change3yr": 24.198124586444937,
       "change5yr": 17.861085042269195,
       "pe": null,
-      "dividendYield": 19568.086710071726,
+      "dividendYield": 19265.7685488637,
       "dividendPaid": 0.00045856
     },
     "0P0000TKZM": {
@@ -962,7 +962,7 @@
       "change3yr": 44.894713928712804,
       "change5yr": 48.4746795870032,
       "pe": null,
-      "dividendYield": 17193.27162738655,
+      "dividendYield": 16749.608933617918,
       "dividendPaid": 0.00063426
     },
     "0P0000TKZO": {
@@ -992,7 +992,7 @@
       "change3yr": 34.78894505461635,
       "change5yr": 33.03694503424038,
       "pe": null,
-      "dividendYield": 17231.38724110009,
+      "dividendYield": 16875.468174762216,
       "dividendPaid": 0.00051231
     }
   }
