@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Stampede</title>
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://use.typekit.net">
+<!-- Shackleton (Adobe Fonts / Typekit) -->
+<link rel="stylesheet" href="https://use.typekit.net/zkf6zbb.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="page-the-stampede">
+
+<div class="bg-decoration"></div>
+
+<div class="app">
+  <header class="app-header">
+    <div class="brand">
+      <a class="brand-mark" href="/" aria-label="Investing Buffalo home">
+        <span class="brand-mark-icon" role="img" aria-label="Investing Buffalo"></span>
+      </a>
+      <div class="header-text">
+        <h1>The Stampede</h1>
+        <p>Watch each <span class="cur-symbol">£</span>100,000 arrive faster than the last</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a class="home-toggle" href="/" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      </a>
+      <button id="themeToggle" class="theme-toggle" title="Toggle theme" aria-label="Toggle light/dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="card formula-card formula-summary">
+    <h2>The Stampede</h2>
+    <div class="formula">
+      <div class="formula-term">
+        <span class="formula-abbr">S</span>
+        <span class="formula-word">Savings</span>
+      </div>
+      <div class="formula-term">
+        <span class="formula-abbr">M</span>
+        <span class="formula-word">Monthly Saving</span>
+      </div>
+      <div class="formula-term">
+        <span class="formula-abbr">G</span>
+        <span class="formula-word">Growth Rate</span>
+      </div>
+      <div class="formula-term">
+        <span class="formula-abbr">T</span>
+        <span class="formula-word">Target</span>
+      </div>
+    </div>
+    <p class="formula-rule">Your pot is your <strong>Savings</strong>, plus your <strong>Monthly Saving</strong>, all growing at your <strong>Growth Rate</strong>. The bigger it gets, the sooner the next <span class="cur-symbol">£</span>100,000 arrives, all the way to your <strong>Target</strong>.</p>
+  </section>
+
+  <main class="layout">
+    <section class="card inputs-card">
+      <h2>Your numbers</h2>
+
+      <div class="field">
+        <label>Currency</label>
+        <div class="segmented currency-segmented">
+          <button type="button" class="seg-btn active" data-currency="GBP">£</button>
+          <button type="button" class="seg-btn" data-currency="USD">$</button>
+          <button type="button" class="seg-btn" data-currency="EUR">&euro;</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="goal">Target value</label>
+        <div class="input-prefix">
+          <span class="cur-symbol">£</span>
+          <input type="text" inputmode="decimal" id="goal" value="1,000,000" autocomplete="off">
+        </div>
+        <input type="range" id="goalRange" min="0" max="5000000" step="50000" value="1000000" class="slider" aria-label="Target value slider">
+      </div>
+
+      <div class="field">
+        <label for="saved">Already saved</label>
+        <div class="input-prefix">
+          <span class="cur-symbol">£</span>
+          <input type="text" inputmode="decimal" id="saved" value="0" autocomplete="off">
+        </div>
+        <input type="range" id="savedRange" min="0" max="1000000" step="5000" value="0" class="slider" aria-label="Already saved slider">
+      </div>
+
+      <div class="field">
+        <label for="monthly">Saving each month</label>
+        <div class="input-prefix">
+          <span class="cur-symbol">£</span>
+          <input type="text" inputmode="decimal" id="monthly" value="1,000" autocomplete="off">
+        </div>
+        <input type="range" id="monthlyRange" min="0" max="10000" step="50" value="1000" class="slider" aria-label="Saving each month slider">
+      </div>
+
+      <div class="field">
+        <label for="growth">Growth each year</label>
+        <span class="field-hint">Compounded monthly</span>
+        <div class="input-suffix">
+          <input type="text" inputmode="decimal" id="growth" value="7" autocomplete="off">
+          <span>%</span>
+        </div>
+        <input type="range" id="growthRange" min="0" max="15" step="0.5" value="7" class="slider" aria-label="Growth each year slider">
+      </div>
+    </section>
+
+    <section class="results-col">
+      <div class="card share-card">
+        <h2>Save or share your stampede</h2>
+        <div class="share-actions">
+          <button id="copyLinkBtn" class="link-btn">Copy link</button>
+          <button id="shareLinkBtn" class="link-btn">Share</button>
+          <button id="bookmarkBtn" class="link-btn">Bookmark</button>
+        </div>
+        <p class="share-status" id="shareStatus" role="status"></p>
+      </div>
+
+      <div class="card stampede-card">
+        <div class="stampede-head">
+          <h2>Your stampede</h2>
+          <button type="button" class="view-toggle" id="focusToggle" role="switch" aria-checked="false">
+            Focus view
+            <span class="view-toggle-track" aria-hidden="true"><span class="view-toggle-knob"></span></span>
+          </button>
+        </div>
+
+        <div class="stampede-hero" aria-live="polite" aria-atomic="true">
+          <span class="stampede-hero-caption" id="heroCaption">You reach your target in</span>
+          <span class="stampede-hero-number" id="heroNumber">&mdash;</span>
+          <span class="stampede-hero-when" id="heroWhen"></span>
+        </div>
+
+        <div class="stampede-body">
+          <div class="trail">
+            <div class="trail-row trail-head">
+              <span></span><span>Time for this step</span><span></span><span>In total</span><span>Around</span>
+            </div>
+            <div id="trailRows"></div>
+            <p class="trail-part-note" id="partNote" hidden></p>
+            <button type="button" class="link-btn link-btn-accent run-btn" id="runBtn">Run the stampede</button>
+          </div>
+
+          <div class="stampede-chart">
+            <div class="chart-legend">
+              <span><i class="chart-key chart-key-money" aria-hidden="true"></i>Your money <strong id="legendMoney"></strong></span>
+              <span><i class="chart-key chart-key-growth" aria-hidden="true"></i>Added by growth <strong id="legendGrowth"></strong></span>
+            </div>
+            <div class="chart-wrap" id="chartWrap" tabindex="0" role="group" aria-label="Explore the chart with the left and right arrow keys">
+              <svg id="chart" role="img" aria-label="Line chart of your pot over time, split into your money and growth"></svg>
+              <span class="chart-buffalo" id="chartBuffalo" aria-hidden="true" hidden></span>
+              <div class="chart-tip" id="chartTip" role="status" hidden></div>
+            </div>
+            <p class="chart-hint">Point at or touch the chart to see any month.</p>
+            <p class="tipping-note" id="tippingNote"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Figures are illustrations only. They assume the same saving and growth every month, and ignore inflation, fees and tax.</p>
+    <p>All information is provided for educational purposes only. I am not a financial adviser and this is not financial advice.<br>Investments can fall as well as rise, and you may get back less than you invest.</p>
+  </footer>
+</div>
+
+<script src="/theme.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

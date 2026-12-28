@@ -2053,9 +2053,8 @@ tbody tr:hover { background: var(--accent-soft); }
   font-weight: 600; /* Semibold */
   color: var(--text-primary);
 }
-/* .formula-rule is the one-sentence explainer on each of the three
-   calculators (Freedom Runway, How Much Is Enough, Liquid Asset
-   Forecaster); .chart-target-note is How Much Is Enough's dynamic results
+/* .formula-rule is the one-sentence explainer under each calculator's
+   key; .chart-target-note is How Much Is Enough's dynamic results
    sentence (the computed pot size, monthly saving, etc.) — same
    lighter/darker contrast pattern as Roadmap's .rf-p, so colour is left at
    the existing --text-secondary and only the strong text's weight is
@@ -2070,7 +2069,10 @@ tbody tr:hover { background: var(--accent-soft); }
 .page-how-much-is-enough .formula-rule,
 .page-liquid-asset-forecaster .formula-rule,
 .page-map-your-path .formula-rule,
-.page-buy-now-pay-later .formula-rule {
+.page-buy-now-pay-later .formula-rule,
+.page-the-stampede .formula-rule,
+.page-fill-the-tank .formula-rule,
+.page-engine-fuel .formula-rule {
   font-family: var(--body-font);
   font-weight: 600; /* Semibold */
 }
@@ -2078,7 +2080,10 @@ tbody tr:hover { background: var(--accent-soft); }
 .page-how-much-is-enough .formula-rule strong,
 .page-liquid-asset-forecaster .formula-rule strong,
 .page-map-your-path .formula-rule strong,
-.page-buy-now-pay-later .formula-rule strong {
+.page-buy-now-pay-later .formula-rule strong,
+.page-the-stampede .formula-rule strong,
+.page-fill-the-tank .formula-rule strong,
+.page-engine-fuel .formula-rule strong {
   font-weight: 600;
 }
 /* Sized up separately, since .formula-rule's base rule already matches
@@ -2477,15 +2482,6 @@ main > .newsletter-signup:last-child { margin-bottom: 0; }
   color: var(--text-secondary);
 }
 .formula-rule strong { color: var(--text-primary); }
-/* NI efficiency note — matched to How Much Is Enough's .income-note
-   caption (same font, colour and size). Colour and size already line up
-   via the shared .formula-rule base above; only the font-family/weight
-   trial needed applying here. The highlighted £ figures keep their
-   contrast via .formula-rule strong above, untouched. */
-.page-engine-fuel #niEfficiencyNote {
-  font-family: var(--body-font);
-  font-weight: 600; /* Semibold */
-}
 /* This card has more fields than most calculators' (it grew again with the
    National Insurance toggle) and is position: sticky above 900px, so on a
    typical laptop screen it's taller than the viewport — its lower fields
@@ -3121,6 +3117,44 @@ main > .newsletter-signup:last-child { margin-bottom: 0; }
   }
 }
 
+/* Focus view switch (Fill the Tank, The Stampede) */
+.view-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+.view-toggle-track {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border: 2px solid var(--card-border);
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+.view-toggle-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.view-toggle[aria-checked="true"] .view-toggle-track { background: var(--badge-free-bg); }
+.view-toggle[aria-checked="true"] .view-toggle-knob {
+  transform: translateX(16px);
+  background: var(--badge-free-text);
+}
+
 /* ------------------------------------------------------------------
    Fill the Tank — a goal tracker drawn as a glass tank that fills with
    red liquid. Everything is scoped to .page-fill-the-tank.
@@ -3173,42 +3207,6 @@ main > .newsletter-signup:last-child { margin-bottom: 0; }
   align-items: center;
   flex-wrap: wrap;
   gap: 8px 16px;
-}
-.page-fill-the-tank .view-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 0;
-  background: none;
-  border: 0;
-  font: inherit;
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  cursor: pointer;
-}
-.page-fill-the-tank .view-toggle-track {
-  position: relative;
-  width: 38px;
-  height: 22px;
-  border: 2px solid var(--card-border);
-  border-radius: 999px;
-  transition: background 0.2s ease;
-}
-.page-fill-the-tank .view-toggle-knob {
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--text-primary);
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-.page-fill-the-tank .view-toggle[aria-checked="true"] .view-toggle-track { background: var(--badge-free-bg); }
-.page-fill-the-tank .view-toggle[aria-checked="true"] .view-toggle-knob {
-  transform: translateX(16px);
-  background: var(--badge-free-text);
 }
 
 .page-fill-the-tank .tank-body {
@@ -3536,4 +3534,275 @@ main > .newsletter-signup:last-child { margin-bottom: 0; }
   .page-fill-the-tank .view-toggle { margin-left: auto; }
   .page-fill-the-tank .pour-row { flex-direction: column; }
   .page-fill-the-tank .pour-btn { padding: 14px 26px; }
+}
+
+/* ------------------------------------------------------------------
+   The Stampede — how long each £100,000 takes. Everything is scoped to
+   .page-the-stampede.
+   ------------------------------------------------------------------ */
+.page-the-stampede .stampede-card { scroll-margin-top: 16px; }
+/* Four terms in the key, where the shared one has room for three */
+@media (min-width: 701px) {
+  .page-the-stampede .formula { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.page-the-stampede .stampede-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 20px;
+}
+.page-the-stampede .stampede-head h2 { margin: 0; }
+
+.page-the-stampede .stampede-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px 20px;
+  text-align: center;
+  border: 2px solid var(--card-border);
+}
+.page-the-stampede .stampede-hero-caption,
+.page-the-stampede .stampede-hero-when {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+.page-the-stampede .stampede-hero-when { font-style: italic; }
+.page-the-stampede .stampede-hero-number {
+  font-family: 'shackleton', Georgia, serif;
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--badge-free-bg);
+}
+
+.page-the-stampede .stampede-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  margin-top: 24px;
+}
+
+/* The trail: one bar per step, each with the buffalo at its front */
+.page-the-stampede .trail-row {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 62px 62px 76px;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  border-bottom: 1px solid var(--track);
+}
+.page-the-stampede .trail-label small {
+  display: block;
+  font-size: 0.72rem;
+  line-height: 1.1;
+  color: var(--text-tertiary);
+}
+/* Big targets mean many rows, so they sit closer together */
+.page-the-stampede .is-long .trail-row { min-height: 26px; font-size: 0.84rem; }
+.page-the-stampede .trail-row > span:nth-child(n + 3) { text-align: right; white-space: nowrap; }
+.page-the-stampede .trail-row > span:nth-child(n + 4) { color: var(--text-secondary); }
+.page-the-stampede .trail-head {
+  min-height: 0;
+  padding-bottom: 6px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  border-bottom: 2px solid var(--card-border);
+}
+.page-the-stampede .trail-track { position: relative; height: 22px; margin-right: 30px; }
+.page-the-stampede .trail-bar {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  height: 12px;
+  background: var(--badge-free-bg);
+}
+.page-the-stampede .trail-ghost { opacity: 0.3; }
+.page-the-stampede .trail-part-note {
+  margin: 8px 0 0;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+.page-the-stampede .trail-part-note[hidden] { display: none; }
+.page-the-stampede .trail-buffalo,
+.page-the-stampede .chart-buffalo {
+  position: absolute;
+  background-color: var(--text-primary);
+  -webkit-mask: url(/BuffaloImage.png) center / contain no-repeat;
+  mask: url(/BuffaloImage.png) center / contain no-repeat;
+}
+.page-the-stampede .trail-buffalo {
+  top: -1px;
+  width: 24px;
+  height: 24px;
+  margin-left: 4px;
+}
+/* Rides just above the front of the line */
+.page-the-stampede .chart-buffalo {
+  width: 32px;
+  height: 32px;
+  margin: -38px 0 0 -16px;
+}
+.page-the-stampede .chart-buffalo[hidden] { display: none; }
+/* Sideways drags explore the chart; up and down still scrolls the page */
+.page-the-stampede .chart-wrap { position: relative; touch-action: pan-y; cursor: crosshair; }
+.page-the-stampede .chart-wrap:focus { outline: none; }
+.page-the-stampede .chart-wrap:focus-visible { outline: 2px solid var(--badge-free-bg); outline-offset: 4px; }
+.page-the-stampede .chart-guide { stroke: var(--text-secondary); stroke-width: 1; stroke-dasharray: 4 4; }
+.page-the-stampede .chart-marker { fill: var(--badge-free-bg); stroke: var(--card-bg-solid); stroke-width: 2; }
+/* The reading sits top left, out of the way of the rising line */
+.page-the-stampede .chart-tip {
+  position: absolute;
+  top: 4px;
+  left: 54px;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 2px 14px;
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  background: var(--card-bg-solid);
+  border: 2px solid var(--card-border);
+  pointer-events: none;
+}
+.page-the-stampede .chart-tip.is-low { top: auto; bottom: 34px; }
+.page-the-stampede .chart-tip[hidden] { display: none; }
+.page-the-stampede .chart-tip-date { grid-column: 1 / -1; color: var(--text-primary); }
+.page-the-stampede .chart-tip-mark { grid-column: 1 / -1; color: var(--badge-free-bg); font-weight: 600; }
+.page-the-stampede .chart-tip b { text-align: right; color: var(--text-primary); }
+.page-the-stampede .chart-hint {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--text-secondary);
+}
+.page-the-stampede .chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 24px;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+.page-the-stampede .chart-legend strong { margin-left: 4px; color: var(--text-primary); }
+.page-the-stampede .chart-key {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+.page-the-stampede .chart-key-money { background: var(--text-primary); opacity: 0.28; }
+.page-the-stampede .chart-key-growth { background: var(--badge-free-bg); opacity: 0.6; }
+.page-the-stampede .trail-note {
+  color: var(--text-secondary);
+  grid-column: 2 / -1;
+  font-style: italic;
+  text-align: left !important;
+}
+.page-the-stampede .trail { display: flex; flex-direction: column; }
+.page-the-stampede .run-btn { align-self: flex-start; margin-top: 16px; }
+/* On a long trail the button goes on top, so the run starts in view */
+.page-the-stampede .trail:has(.is-long) .run-btn { order: -1; margin: 0 0 16px; }
+
+.page-the-stampede .stampede-chart { min-width: 0; display: flex; flex-direction: column; }
+.page-the-stampede #chart { display: block; width: 100%; height: 300px; overflow: visible; }
+.page-the-stampede .chart-grid { stroke: var(--track); stroke-width: 1; }
+.page-the-stampede .chart-line { fill: none; stroke: var(--badge-free-bg); stroke-width: 3; stroke-linejoin: round; }
+.page-the-stampede .chart-money { fill: var(--text-primary); opacity: 0.2; }
+.page-the-stampede .chart-growth { fill: var(--badge-free-bg); opacity: 0.45; }
+.page-the-stampede .chart-dot {
+  fill: var(--card-bg-solid);
+  stroke: var(--text-primary);
+  stroke-width: 2;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.3s cubic-bezier(0.3, 1.9, 0.5, 1);
+}
+/* Each milestone pops up as the buffalo reaches it */
+.page-the-stampede .chart-dot.is-waiting { transform: scale(0); }
+/* A halo in the card colour keeps labels readable over the gridlines */
+.page-the-stampede .chart-point-label {
+  fill: var(--text-primary);
+  stroke: var(--card-bg-solid);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font-family: 'shackleton', Georgia, serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: opacity 0.3s ease;
+}
+.page-the-stampede .chart-point-label.is-waiting { opacity: 0; }
+.page-the-stampede .chart-label { fill: var(--text-secondary); font-size: 12px; font-family: 'shackleton', Georgia, serif; }
+.page-the-stampede .tipping-note {
+  text-wrap: balance;
+  margin: 14px 0 0;
+  text-align: center;
+  font-family: var(--body-font);
+  font-weight: 600;
+  font-size: var(--body-font-size);
+  color: var(--text-secondary);
+}
+
+/* Focus view: the stampede has the page to itself */
+.page-the-stampede.is-focus .formula-summary,
+.page-the-stampede.is-focus .inputs-card,
+.page-the-stampede.is-focus .share-card { display: none; }
+.page-the-stampede.is-focus .layout { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 901px) {
+  .page-the-stampede.is-focus .stampede-card { padding: 28px 36px; }
+  .page-the-stampede.is-focus .stampede-body { gap: 40px; }
+  .page-the-stampede.is-focus .stampede-hero { border-width: 0 0 2px; padding-top: 0; }
+  .page-the-stampede.is-focus .stampede-hero-number { font-size: 4.4rem; }
+  .page-the-stampede.is-focus #chart { height: 360px; }
+}
+
+@media (max-width: 700px) {
+  .page-the-stampede .trail-row {
+    grid-template-columns: 50px minmax(0, 1fr) 52px 58px;
+    gap: 0 6px;
+    padding: 3px 0;
+    font-size: 0.82rem;
+  }
+  /* No room for a fifth column, so the date goes under the total */
+  .page-the-stampede .trail-row > span:nth-child(-n + 3) { grid-row: 1 / span 2; }
+  .page-the-stampede .trail-row > span:nth-child(4) { grid-area: 1 / 4; }
+  .page-the-stampede .trail-row > span:nth-child(5) { grid-area: 2 / 4; font-size: 0.72rem; }
+  .page-the-stampede .trail-head { font-size: 0.66rem; }
+  .page-the-stampede .stampede-head .view-toggle { margin-left: auto; }
+  .page-the-stampede #chart { height: 240px; }
+}
+
+/* On a phone the chart is too narrow to hold the reading, so it takes the
+   key's place just above, with the three figures side by side */
+@media (max-width: 480px) {
+  .page-the-stampede .chart-tip,
+  .page-the-stampede .chart-tip.is-low {
+    top: auto;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+  }
+  .page-the-stampede .chart-tip-date { text-align: center; }
+  .page-the-stampede .chart-tip-mark { grid-row: 4; }
+  .page-the-stampede .chart-tip span { grid-row: 2; }
+  .page-the-stampede .chart-tip b { grid-row: 3; text-align: center; }
+  .page-the-stampede .chart-tip :is(span, b):nth-of-type(1) { grid-column: 1; }
+  .page-the-stampede .chart-tip :is(span, b):nth-of-type(2) { grid-column: 2; }
+  .page-the-stampede .chart-tip :is(span, b):nth-of-type(3) { grid-column: 3; }
 }
