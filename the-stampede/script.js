@@ -54,6 +54,10 @@
   };
 
   // ---------- The sums ----------
+  // Growth compounds annually, as on the site's other calculators: this is
+  // the monthly rate that adds up to exactly the yearly figure
+  const monthlyRate = () => Math.pow(1 + state.growth / 100, 1 / 12) - 1;
+
   // The amounts to be reached: every £100k above what's already saved, then
   // the target itself. So the first and last steps can be smaller.
   function targets() {
@@ -66,7 +70,7 @@
 
   // Month by month: growth on the pot, then that month's saving.
   function project() {
-    const rate = state.growth / 100 / 12;
+    const rate = monthlyRate();
     const balances = [state.saved];
     const milestones = [];
     let balance = state.saved;
@@ -455,7 +459,7 @@
 
   // The point where a month's growth beats a month's saving
   function renderTippingPoint() {
-    const rate = state.growth / 100 / 12;
+    const rate = monthlyRate();
     let text = '';
     if (rate > 0 && state.monthly > 0) {
       const balance = state.monthly / rate;
