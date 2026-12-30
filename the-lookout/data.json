@@ -1,5 +1,5 @@
 {
-  "savedAt": "2026-12-30T08:00:30.332Z",
+  "savedAt": "2026-12-30T09:00:37.036Z",
   "stocks": {
     "AAPL": {
       "symbol": "AAPL",
@@ -292,15 +292,15 @@
     },
     "S100": {
       "symbol": "S100",
-      "price": 122.31,
+      "price": 122.24,
       "athPrice": 123.1,
       "athDate": "2026-12-04",
       "daysSinceAth": 26,
-      "vsAth": -0.6417546709991813,
-      "change1mo": 2.5488387691791785,
-      "change12mo": 13.229031660803562,
-      "change3yr": 55.72956455309396,
-      "change5yr": 75.5058114507103,
+      "vsAth": -0.6986190089358241,
+      "change1mo": 2.4901484027835994,
+      "change12mo": 13.164228846509904,
+      "change3yr": 55.64043799337915,
+      "change5yr": 75.40536662361889,
       "pe": null,
       "dividendYield": null,
       "dividendPaid": null
@@ -609,39 +609,39 @@
   "commodities": {
     "BTC/USD": {
       "symbol": "BTC/USD",
-      "price": 48588.1,
+      "price": 48824.72,
       "athPrice": 126199.63,
       "athDate": "2025-10-06",
       "daysSinceAth": 450,
-      "vsAth": -61.49901548839723,
-      "change1mo": -18.493792268635108,
-      "change12mo": -45.089189199268716,
-      "change3yr": 14.944914748988722,
-      "change5yr": 5.113554442353837
+      "vsAth": -61.31151890064971,
+      "change1mo": -18.09686382579837,
+      "change12mo": -44.82177812430038,
+      "change3yr": 15.504686909824525,
+      "change5yr": 5.6254486973699835
     },
     "XAU/USD": {
       "symbol": "XAU/USD",
-      "price": 3561.80738,
+      "price": 3555.06258,
       "athPrice": 5595.45996,
       "athDate": "2026-01-29",
       "daysSinceAth": 335,
-      "vsAth": -36.34469006190512,
-      "change1mo": -1.7849702274347334,
-      "change12mo": -18.05362075603938,
-      "change3yr": 72.6543493989881,
-      "change5yr": 94.76465617952285
+      "vsAth": -36.465230643880794,
+      "change1mo": -1.9709546623398115,
+      "change12mo": -18.20879813644132,
+      "change3yr": 72.3274032922544,
+      "change5yr": 94.39584099305992
     },
     "XAG/USD": {
       "symbol": "XAG/USD",
-      "price": 41.42923,
+      "price": 41.24963,
       "athPrice": 121.57769,
       "athDate": "2026-01-29",
       "daysSinceAth": 335,
-      "vsAth": -65.92365753947126,
-      "change1mo": -3.7399457141755215,
-      "change12mo": -45.65349055241243,
-      "change3yr": 73.76210548390478,
-      "change5yr": 78.05315477546317
+      "vsAth": -66.0713820109594,
+      "change1mo": -4.157243012477553,
+      "change12mo": -45.889088295763834,
+      "change3yr": 73.00882877215058,
+      "change5yr": 77.28127592090391
     }
   },
   "reits": {
