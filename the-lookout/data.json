@@ -1,5 +1,5 @@
 {
-  "savedAt": "2026-12-30T22:00:33.546Z",
+  "savedAt": "2026-12-30T23:00:32.280Z",
   "stocks": {
     "AAPL": {
       "symbol": "AAPL",
@@ -609,39 +609,39 @@
   "commodities": {
     "BTC/USD": {
       "symbol": "BTC/USD",
-      "price": 48836.17,
+      "price": 49614.3,
       "athPrice": 126199.63,
       "athDate": "2025-10-06",
       "daysSinceAth": 450,
-      "vsAth": -61.30244597389073,
-      "change1mo": -18.077656528568724,
-      "change12mo": -44.80883814962205,
-      "change3yr": 15.531774185801062,
-      "change5yr": 5.650219169941758
+      "vsAth": -60.685859380094854,
+      "change1mo": -16.772348738759955,
+      "change12mo": -43.92945103202796,
+      "change3yr": 17.372597072755504,
+      "change5yr": 7.333594525599405
     },
     "XAU/USD": {
       "symbol": "XAU/USD",
-      "price": 3527.10246,
+      "price": 3537.41414,
       "athPrice": 5595.45996,
       "athDate": "2026-01-29",
       "daysSinceAth": 335,
-      "vsAth": -36.96492361282127,
-      "change1mo": -2.7419407728364638,
-      "change12mo": -18.852075650574225,
-      "change3yr": 70.97206994244321,
-      "change5yr": 92.86694215672303
+      "vsAth": -36.78063706491075,
+      "change1mo": -2.4576014332382776,
+      "change12mo": -18.61483518533538,
+      "change3yr": 71.47191628775865,
+      "change5yr": 93.43079937738868
     },
     "XAG/USD": {
       "symbol": "XAG/USD",
-      "price": 40.50008,
+      "price": 40.52607,
       "athPrice": 121.57769,
       "athDate": "2026-01-29",
       "daysSinceAth": 335,
-      "vsAth": -66.68790137401032,
-      "change1mo": -5.898808658036024,
-      "change12mo": -46.87234157265166,
-      "change3yr": 69.86507287406938,
-      "change5yr": 74.05988507772508
+      "vsAth": -66.66652409664965,
+      "change1mo": -5.8384213708262775,
+      "change12mo": -46.8382481130208,
+      "change3yr": 69.97407989933939,
+      "change5yr": 74.17158402778074
     }
   },
   "reits": {
@@ -709,14 +709,14 @@
   "coveredCallEtfs": {
     "SPYI": {
       "symbol": "SPYI",
-      "price": 50.52,
+      "price": 50.55,
       "athPrice": 54.47,
       "athDate": "2026-08-14",
       "daysSinceAth": 138,
-      "vsAth": -7.2516981824857645,
-      "change1mo": -0.2763521515988817,
-      "change12mo": -4.354411207875799,
-      "change3yr": 4.813278008298756,
+      "vsAth": -7.196621993758036,
+      "change1mo": -0.21713383339913034,
+      "change12mo": -4.297614539946996,
+      "change3yr": 4.875518672199158,
       "change5yr": null,
       "pe": null,
       "dividendYield": 11.316510172143976,
